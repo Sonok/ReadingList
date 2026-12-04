@@ -42,7 +42,7 @@ BOOKS = [
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).
 BANDS = [(date(2026, 10, 19), date(2026, 11, 11), "Interview prep"),
-         (date(2026, 11, 27), date(2026, 12, 3), "Sick, onsite")]
+         (date(2026, 11, 27), date(2026, 12, 3), "Sick → onsite")]
 BAND = "#f4f3ef"
 
 series = defaultdict(list)
