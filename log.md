@@ -26,6 +26,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-11-24: To page 108, 5.11 done (pointers to functions).
 - 2026-11-25: To page 113, chapter 5 done; 5.12 read for the declaration-reading rule and const placement, then to page 115, 6.1 done (basics of structures).
 - 2026-11-26: To page 117, 6.2 done (structures and functions, the -> operator and its precedence).
+- 2026-12-05: To page 122, 6.3 done (arrays of structures: keyword counter with keytab, binsearch and getword).
 
 ## A Tour of C++
 
