@@ -47,5 +47,10 @@ Probability, statistics, and markets.
   stochastic methods (SGD, MCMC), with implementations in Python. Applications in machine learning and model fitting.
 - **MATH611 Combinatorics** (University of Maryland, graduate, spring 2027)
   Algebraic, enumerative, extremal, and probabilistic combinatorics, with an emphasis on proofs.
+  Graded on homework and an in-class presentation. Reference texts from the syllabus:
+  - *A Course in Combinatorics* by J. H. van Lint and R. M. Wilson
+  - *Algebraic Combinatorics* by Richard P. Stanley
+  - *The Probabilistic Method* by Noga Alon and Joel H. Spencer
+  - *Proofs from THE BOOK* by Martin Aigner and Günter M. Ziegler
 
 Dated entries are in the [reading log](../log.md).
