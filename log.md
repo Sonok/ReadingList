@@ -28,6 +28,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-11-26: To page 117, 6.2 done (structures and functions, the -> operator and its precedence).
 - 2026-12-05: To page 121, 6.3 keyword counter read (arrays of structures: keytab, binsearch and getword).
 - 2026-12-06: To page 123, 6.3 done and into 6.4 (pointers to structures: binsearch rewritten with pointers, one-past-the-end address).
+- 2026-12-07: To page 127, 6.4 done and into 6.5 (self-referential structures: word-frequency binary tree with addtree and treeprint, talloc and strdup on malloc, alignment and void *).
 
 ## A Tour of C++
 
