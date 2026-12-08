@@ -70,6 +70,7 @@ The chart above tracks all five.
 | [ ] | An Introduction to Statistical Learning with Applications in Python | James, Witten, Hastie, Tibshirani, Taylor | [quant research](tracks/quant-research.md) |
 | [ ] | The Theory of Poker | David Sklansky | [quant research](tracks/quant-research.md) |
 | [~] | Quant coding problems (50 problems) | TraderMath | [quant dev](tracks/quant-dev.md) |
+| [ ] | Developer courses (147 questions) | TraderMath | [quant dev](tracks/quant-dev.md) |
 | [ ] | Computer Architecture: A Quantitative Approach (6th ed.) | John Hennessy, David Patterson | [hpc](tracks/hpc.md) |
 
 ### Tier 3: later
