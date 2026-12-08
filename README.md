@@ -16,6 +16,7 @@ What I'm reading to get better at systems programming, quantitative development 
 | CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages |
 | DDIA | `█░░░░░░░░░░░░░░░░░░░` | 6% | 38 of 600 pages |
 | Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items |
+| TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 147 questions |
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
