@@ -38,7 +38,7 @@ BOOKS = [
     ("CP Handbook", "#9a5bd9", "pages"),  # 279-page copy; read from the start, baseline page 24 (corrected 2026-10-16)
     ("DDIA", "#eda100", "pages"),
     ("Quant Primer", "#d6336c", "items"),  # Bester, An Interview Primer for Quantitative Finance: 39 questions (41 numbered minus R questions 3 and 36) + 19 reading sections = 58 items (switched from 92 pages on 2026-10-18)
-    ("TraderMath", "#0e9aa7", "questions"),  # two developer courses: Programming for Quantitative Developers (79) + Systems Programming for Trading (68) = 147 questions (added 2026-12-08)
+    ("TraderMath", "#0e9aa7", "problems"),  # coding problems linked from the two developer courses: Programming for Quantitative Developers (81) + Systems Programming for Trading (66), 10 shared = 137 distinct (counted 2026-12-08)
 ]
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).

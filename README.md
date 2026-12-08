@@ -16,7 +16,7 @@ What I'm reading to get better at systems programming, quantitative development 
 | CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages |
 | DDIA | `█░░░░░░░░░░░░░░░░░░░` | 6% | 38 of 600 pages |
 | Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items |
-| TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 147 questions |
+| TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems |
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
@@ -71,7 +71,7 @@ The chart above tracks all five.
 | [ ] | An Introduction to Statistical Learning with Applications in Python | James, Witten, Hastie, Tibshirani, Taylor | [quant research](tracks/quant-research.md) |
 | [ ] | The Theory of Poker | David Sklansky | [quant research](tracks/quant-research.md) |
 | [~] | Quant coding problems (50 problems) | TraderMath | [quant dev](tracks/quant-dev.md) |
-| [ ] | Developer courses (147 questions) | TraderMath | [quant dev](tracks/quant-dev.md) |
+| [ ] | Developer courses (137 coding problems) | TraderMath | [quant dev](tracks/quant-dev.md) |
 | [ ] | Computer Architecture: A Quantitative Approach (6th ed.) | John Hennessy, David Patterson | [hpc](tracks/hpc.md) |
 
 ### Tier 3: later
