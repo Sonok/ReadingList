@@ -29,7 +29,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-12-05: To page 121, 6.3 keyword counter read (arrays of structures: keytab, binsearch and getword).
 - 2026-12-06: To page 123, 6.3 done and into 6.4 (pointers to structures: binsearch rewritten with pointers, one-past-the-end address).
 - 2026-12-07: To page 127, 6.4 done and into 6.5 (self-referential structures: word-frequency binary tree with addtree and treeprint, talloc and strdup on malloc, alignment and void *).
-- 2026-12-08: To page 129, 6.5 and 6.6 done (table lookup: hash table as an array of linked lists, hash, lookup and install, strdup as malloc plus copy with its NULL check, and #define forever for (;;)), then to page 130, 6.7 done (typedef: the new name sits where a variable name would, aliases for function-pointer types like PFI, and its two uses, portability and documentation).
+- 2026-12-08: To page 129, 6.5 and 6.6 done (table lookup: hash table as an array of linked lists, hash, lookup and install, strdup as malloc plus copy with its NULL check, and #define forever for (;;)), then to page 130, 6.7 done (typedef: the new name sits where a variable name would, aliases for function-pointer types like PFI, and its two uses, portability and documentation), then to page 134, chapter 6 done (6.8 unions with a type tag kept alongside, 6.9 bit-fields against the mask idioms for flags).
 
 ## A Tour of C++
 
