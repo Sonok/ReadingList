@@ -28,6 +28,7 @@ LOG_HEADINGS = {
     "Competitive Programmer's Handbook": "CP Handbook",
     "Designing Data-Intensive Applications": "DDIA",
     "An Interview Primer for Quantitative Finance": "Quant Primer",
+    "Computer Systems: A Programmer's Perspective": "CS:APP",
 }
 
 # Fixed categorical order and hue per book; never reassigned when a book is added or finished.
@@ -36,9 +37,10 @@ BOOKS = [
     ("K&R", "#2a78d6", "pages"),
     ("A Tour of C++", "#eb6834", "pages"),
     ("CP Handbook", "#9a5bd9", "pages"),  # 279-page copy; read from the start, baseline page 24 (corrected 2026-10-16)
-    ("DDIA", "#eda100", "pages"),
+    ("DDIA", "#eda100", "pages"),  # 602 pages through the end of chapter 14; reset to page 32, the start of chapter 2, on 2026-12-11
     ("Quant Primer", "#d6336c", "items"),  # Bester, An Interview Primer for Quantitative Finance: 39 questions (41 numbered minus R questions 3 and 36) + 19 reading sections = 58 items (switched from 92 pages on 2026-10-18)
     ("TraderMath", "#0e9aa7", "problems"),  # coding problems linked from the two developer courses: Programming for Quantitative Developers (81) + Systems Programming for Trading (66), 10 shared = 137 distinct (counted 2026-12-08)
+    ("CS:APP", "#7c9a1e", "pages"),  # first pass of the selective plan in tracks/systems.md: 479 pages, counted as pages read, not page number
 ]
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).
@@ -108,7 +110,7 @@ fig.subplots_adjust(left=0.065, right=0.965, top=0.74, bottom=0.09)
 fig.text(0.02, 0.94, "Reading progress", fontsize=14, fontweight="bold", color=TEXT, va="center")
 fig.text(0.02, 0.875, "Percent of each book complete", fontsize=10, color=TEXT2, va="center")
 fig.legend(handles, labels, loc="center left", bbox_to_anchor=(0.008, 0.795), ncol=len(handles), frameon=False,
-           fontsize=9.5, labelcolor=TEXT, handletextpad=0.2, columnspacing=1.6, borderaxespad=0, borderpad=0)
+           fontsize=9, labelcolor=TEXT, handletextpad=0.1, columnspacing=0.9, borderaxespad=0, borderpad=0)
 fig.savefig(PNG, facecolor="white")
 
 # Interactive page: the same series plus each day's note from log.md, injected into the template.

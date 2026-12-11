@@ -12,7 +12,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   Plan: one pass. Chapters 1 to 8 (core language) at one chapter per sitting with a small program each. Chapters 9 onward
   (standard library) at two per sitting, with one Codeforces problem solved using that chapter's library feature.
   Status: page 5 of 226, section 1.4.
-- [ ] **Computer Systems: A Programmer's Perspective, 3rd edition** by Randal Bryant and David O'Hallaron (Tier 3)
+- [ ] **Computer Systems: A Programmer's Perspective, 3rd edition** by Randal Bryant and David O'Hallaron (Tier 1)
   Machine-level code, linking, the memory hierarchy, virtual memory, and concurrency. Chapter 6 (caches and locality)
   is the follow-up to K&R's memory model: it explains why contiguous memory wins.
   Plan: a selective read, not cover to cover. The selection started from the readings of CMU's 15-213, the course the
@@ -40,6 +40,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   Left out: chapter 4 (building a processor in a hardware description language, covered by CMSC411), 3.11
   (floating-point machine code), 6.1 (storage technologies), 7.11 to 7.14, 8.6, 9.10 (garbage collection), 11.5 and
   11.6 (web servers).
+  Status: 0 of 479 pages in the first pass. Chapter 1 first.
 
 Possible later addition (Tier 3, not scheduled): networking basics beyond CS:APP chapter 11, from chapters 1 and 3 of
 Computer Networking: A Top-Down Approach (Kurose and Ross) and Beej's Guide to Network Programming.

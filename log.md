@@ -45,6 +45,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 
 - 2026-10-04: To page 23, chapter 1 done.
 - 2026-10-10: To page 38, into chapter 2.
+- 2026-12-11: Reset to page 32 of 602, the start of chapter 2, which will be read again from its first page. The book is 602 pages through the end of chapter 14 and will be read in full.
 
 ## An Interview Primer for Quantitative Finance
 

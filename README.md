@@ -14,9 +14,10 @@ What I'm reading to get better at systems programming, quantitative development 
 | K&R | `████████████░░░░░░░░` | 58% | 138 of 238 pages |
 | A Tour of C++ | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages |
 | CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages |
-| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 6% | 38 of 600 pages |
+| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 5% | 32 of 602 pages |
 | Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items |
 | TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems |
+| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 479 pages |
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
@@ -59,6 +60,7 @@ The chart above tracks all five.
 |---|---|---|---|
 | [~] | The C Programming Language (2nd ed.) | Brian Kernighan, Dennis Ritchie | [systems](tracks/systems.md) |
 | [~] | A Tour of C++ | Bjarne Stroustrup | [systems](tracks/systems.md) |
+| [ ] | Computer Systems: A Programmer's Perspective (3rd ed.), 479-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
 | [~] | Competitive Programmer's Handbook (draft, Aug 2019) | Antti Laaksonen | [tech](tracks/tech.md) |
 | [~] | An Interview Primer for Quantitative Finance | Dirk Bester | [quant research](tracks/quant-research.md) |
 
@@ -79,7 +81,6 @@ The chart above tracks all five.
 | | Title | Author | Track |
 |---|---|---|---|
 | [ ] | Introduction to C++ for Financial Engineers: An Object-Oriented Approach | Daniel J. Duffy | [quant dev](tracks/quant-dev.md) |
-| [ ] | Computer Systems: A Programmer's Perspective (3rd ed.) | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
 | [ ] | Programming Massively Parallel Processors (4th ed.) | Wen-mei Hwu, David Kirk, Izzat El Hajj | [hpc](tracks/hpc.md) |
 | [ ] | Performance Analysis and Tuning on Modern CPUs | Denis Bakhvalov | [hpc](tracks/hpc.md) |
 | [ ] | Introduction to Mathematical Statistics (7th ed., 2012) | Robert V. Hogg, Joseph McKean, Allen T. Craig | [quant research](tracks/quant-research.md) |
