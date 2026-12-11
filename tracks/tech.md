@@ -13,7 +13,7 @@ Algorithms and data systems.
   summaries, keeping the single-node and distributed fundamentals and cutting the data-engineering survey chapters.
   Page numbers are the printed ones; each chapter's reference list is not counted.
 
-  First pass, 247 pages, in this order:
+  First pass, 260 pages, in this order:
 
   | Order | Sections | Pages | Topic |
   |---|---|---|---|
@@ -24,10 +24,11 @@ Algorithms and data systems.
   | 5 | Chapter 8, through two-phase commit | 277 to 327, 335 to 336 | ACID, isolation levels, serializability, two-phase commit |
   | 6 | Chapter 9, through distributed locks and leases | 345 to 376, 388 | Unreliable networks, clocks, process pauses, fencing |
   | 7 | Chapter 10 | 401 to 442 | Linearizability, logical clocks, consensus |
+  | 8 | Chapter 12, transmitting event streams | 487 to 499 | Message brokers and log-based event streams |
 
-  Second pass, 97 pages: chapter 5 (pages 161 to 192, encoding formats, schema evolution, RPC), chapter 12 (487 to
-  530, message brokers and stream processing), and from chapter 3 the relational versus document comparison (67 to 83)
-  and event sourcing (101 to 104).
+  Second pass, 84 pages: chapter 5 (pages 161 to 192, encoding formats, schema evolution, RPC), the rest of chapter 12
+  (500 to 530, change data capture and stream processing), and from chapter 3 the relational versus document
+  comparison (67 to 83) and event sourcing (101 to 104).
 
   Left out: the graph query languages in chapter 3, chapter 11 (batch processing), chapter 13 (a philosophy of
   streaming systems), chapter 14 (ethics), and the tail ends of chapters 4, 8 and 9 (full-text and vector indexes,
