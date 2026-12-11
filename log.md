@@ -45,7 +45,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 
 - 2026-10-04: To page 23, chapter 1 done.
 - 2026-10-10: To page 38, into chapter 2.
-- 2026-12-11: Switched to a selective first pass of 290 pages, counted as pages read and not by page number. Chapter 1 (25 pages) counts as done; chapter 2 restarts from its first page.
+- 2026-12-11: Switched to a selective reading plan of 374 pages, counted as pages read and not by page number. Chapter 1 (25 pages) counts as done; chapter 2 restarts from its first page.
 
 ## An Interview Primer for Quantitative Finance
 

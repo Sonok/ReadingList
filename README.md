@@ -14,10 +14,10 @@ What I'm reading to get better at systems programming, quantitative development 
 | K&R | `████████████░░░░░░░░` | 58% | 138 of 238 pages |
 | A Tour of C++ | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages |
 | CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages |
-| DDIA | `██░░░░░░░░░░░░░░░░░░` | 9% | 25 of 290 pages |
+| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages |
 | Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items |
 | TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems |
-| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 479 pages |
+| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 623 pages |
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
@@ -60,7 +60,7 @@ The chart above tracks all five.
 |---|---|---|---|
 | [~] | The C Programming Language (2nd ed.) | Brian Kernighan, Dennis Ritchie | [systems](tracks/systems.md) |
 | [~] | A Tour of C++ | Bjarne Stroustrup | [systems](tracks/systems.md) |
-| [ ] | Computer Systems: A Programmer's Perspective (3rd ed.), 479-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
+| [ ] | Computer Systems: A Programmer's Perspective (3rd ed.), 623-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
 | [~] | Competitive Programmer's Handbook (draft, Aug 2019) | Antti Laaksonen | [tech](tracks/tech.md) |
 | [~] | An Interview Primer for Quantitative Finance | Dirk Bester | [quant research](tracks/quant-research.md) |
 
@@ -69,7 +69,7 @@ The chart above tracks all five.
 | | Title | Author | Track |
 |---|---|---|---|
 | [~] | A Practical Guide to Quantitative Finance Interviews | Xinfeng Zhou | [quant research](tracks/quant-research.md) |
-| [~] | Designing Data-Intensive Applications (2nd ed.), 290-page selection | Martin Kleppmann, Chris Riccomini | [tech](tracks/tech.md) |
+| [~] | Designing Data-Intensive Applications (2nd ed.), 374-page selection | Martin Kleppmann, Chris Riccomini | [tech](tracks/tech.md) |
 | [ ] | An Introduction to Statistical Learning with Applications in Python | James, Witten, Hastie, Tibshirani, Taylor | [quant research](tracks/quant-research.md) |
 | [ ] | The Theory of Poker | David Sklansky | [quant research](tracks/quant-research.md) |
 | [~] | Quant coding problems (50 problems) | TraderMath | [quant dev](tracks/quant-dev.md) |
