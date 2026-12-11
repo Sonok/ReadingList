@@ -80,8 +80,6 @@ The chart above tracks all five.
 |---|---|---|---|
 | [ ] | Introduction to C++ for Financial Engineers: An Object-Oriented Approach | Daniel J. Duffy | [quant dev](tracks/quant-dev.md) |
 | [ ] | Computer Systems: A Programmer's Perspective (3rd ed.) | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
-| [ ] | Computer Networking: A Top-Down Approach (8th ed.), chapters 1 and 3 | James Kurose, Keith Ross | [systems](tracks/systems.md) |
-| [ ] | Beej's Guide to Network Programming | Brian Hall | [systems](tracks/systems.md) |
 | [ ] | Programming Massively Parallel Processors (4th ed.) | Wen-mei Hwu, David Kirk, Izzat El Hajj | [hpc](tracks/hpc.md) |
 | [ ] | Performance Analysis and Tuning on Modern CPUs | Denis Bakhvalov | [hpc](tracks/hpc.md) |
 | [ ] | Introduction to Mathematical Statistics (7th ed., 2012) | Robert V. Hogg, Joseph McKean, Allen T. Craig | [quant research](tracks/quant-research.md) |

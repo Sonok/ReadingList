@@ -40,12 +40,8 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   Left out: chapter 4 (building a processor in a hardware description language, covered by CMSC411), 3.11
   (floating-point machine code), 6.1 (storage technologies), 7.11 to 7.14, 8.6, 9.10 (garbage collection), 11.5 and
   11.6 (web servers).
-- [ ] **Computer Networking: A Top-Down Approach, 8th edition** by James Kurose and Keith Ross (Tier 3)
-  The concepts a networks course teaches. Chapters 1 and 3 only: how the Internet is put together, where delay and
-  loss come from, and the transport layer (UDP, reliable delivery, TCP, congestion control). Read around CS:APP
-  chapter 11, which covers the sockets interface but not the protocols underneath it.
-- [ ] **Beej's Guide to Network Programming** by Brian Hall (Tier 3)
-  Short, free, hands-on guide to sockets in C, covering both TCP and UDP. The practical half of the networking basics:
-  write a client and a server for each. Read after K&R and CS:APP chapter 11.
+
+Possible later addition (Tier 3, not scheduled): networking basics beyond CS:APP chapter 11, from chapters 1 and 3 of
+Computer Networking: A Top-Down Approach (Kurose and Ross) and Beej's Guide to Network Programming.
 
 Dated entries are in the [reading log](../log.md).
