@@ -18,7 +18,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   Plan: a selective read, not cover to cover. The selection follows the readings of CMU's 15-213, the course the book
   was written for, cut down to what a C and C++ programmer needs. Pages are from the third global edition.
 
-  First pass, 384 pages:
+  First pass, 383 pages:
 
   | Order | Sections | Pages | Topic |
   |---|---|---|---|
