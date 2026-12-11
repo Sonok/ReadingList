@@ -37,6 +37,10 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-09-28: Pages 1 to 3.
 - 2026-09-29: Page 4.
 
+## Computer Systems: A Programmer's Perspective
+
+- 2026-12-11: Started. 1.1 and 1.2 done (information is bits plus context; how a source file becomes an executable through the preprocessor, compiler, assembler and linker), to the start of 1.3 on page 42. 5 of 623 pages.
+
 ## Competitive Programmer's Handbook
 
 - 2026-10-16: To page 30 of 279, reading from the start of the book.

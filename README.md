@@ -17,7 +17,7 @@ What I'm reading to get better at systems programming, quantitative development 
 | DDIA | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages |
 | Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items |
 | TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems |
-| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 623 pages |
+| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 1% | 5 of 623 pages |
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
@@ -26,7 +26,7 @@ Data lives in [progress.csv](progress.csv) and dated entries in the [reading log
 
 | Track | Focus | Reading now |
 |---|---|---|
-| [Systems engineering](tracks/systems.md) | C and C++ from the memory model up, and what the machine does underneath | K&R, A Tour of C++ |
+| [Systems engineering](tracks/systems.md) | C and C++ from the memory model up, and what the machine does underneath | K&R, A Tour of C++, CS:APP |
 | [Quant dev](tracks/quant-dev.md) | C++ applied to trading: order books, concurrency, pricing code | TraderMath problems |
 | [Quant trading / research](tracks/quant-research.md) | Probability, statistics, and markets | Quant Primer |
 | [Tech](tracks/tech.md) | Algorithms and data systems | CP Handbook, DDIA |
@@ -60,7 +60,7 @@ The chart above tracks all five.
 |---|---|---|---|
 | [~] | The C Programming Language (2nd ed.) | Brian Kernighan, Dennis Ritchie | [systems](tracks/systems.md) |
 | [~] | A Tour of C++ | Bjarne Stroustrup | [systems](tracks/systems.md) |
-| [ ] | Computer Systems: A Programmer's Perspective (3rd ed.), 623-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
+| [~] | Computer Systems: A Programmer's Perspective (3rd ed.), 623-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
 | [~] | Competitive Programmer's Handbook (draft, Aug 2019) | Antti Laaksonen | [tech](tracks/tech.md) |
 | [~] | An Interview Primer for Quantitative Finance | Dirk Bester | [quant research](tracks/quant-research.md) |
 
