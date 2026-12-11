@@ -171,7 +171,7 @@ for name in order:
     pct = 100 * done / total
     bar = "█" * round(pct / 5) + "░" * (20 - round(pct / 5))
     logged = f"{last[name]:%b %-d, %Y}" if last[name] else "not started"
-    est = "done" if done >= total else (f"{finish[name]:%b %Y}" if name in finish else "no recent pace")
+    est = "done" if done >= total else (f"{finish[name]:%b %-d, %Y}" if name in finish else "no recent pace")
     rows.append(f"| {name} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {est} |")
 rows.append("")
 rows.append(f"Sorted by last logged. Estimated finish assumes the pace of the last {PACE_DAYS} days "
