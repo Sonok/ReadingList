@@ -15,28 +15,30 @@ C and C++ from the memory model up, and what the machine does underneath the cod
 - [ ] **Computer Systems: A Programmer's Perspective, 3rd edition** by Randal Bryant and David O'Hallaron (Tier 3)
   Machine-level code, linking, the memory hierarchy, virtual memory, and concurrency. Chapter 6 (caches and locality)
   is the follow-up to K&R's memory model: it explains why contiguous memory wins.
-  Plan: a selective read, not cover to cover. The selection follows the readings of CMU's 15-213, the course the book
-  was written for, cut down to what a C and C++ programmer needs. Pages are from the third global edition.
+  Plan: a selective read, not cover to cover. The selection started from the readings of CMU's 15-213, the course the
+  book was written for, and was then adjusted for performance-sensitive C and C++ work after going through the book's
+  outline and chapter summaries. Pages are from the third global edition.
 
-  First pass, 413 pages:
+  First pass, 479 pages, in this order:
 
   | Order | Sections | Pages | Topic |
   |---|---|---|---|
   | 1 | Chapter 1 | 37 to 63 | The whole system in one pass: compilation, processes, virtual memory, files |
-  | 2 | 3.2 to 3.10 | 205 to 328 | What C becomes: registers, control flow, the stack and procedure calls, arrays and structs, buffer overflows |
-  | 3 | 6.2 to 6.6 | 640 to 683 | Locality, the memory hierarchy, caches, and cache-friendly code |
-  | 4 | 8.1 to 8.5 | 759 to 816 | Exceptions, processes, fork and exec, signals |
-  | 5 | 9.1 to 9.8 | 839 to 874 | Virtual memory: page tables, address translation, the TLB, memory mapping |
-  | 6 | 9.9 and 9.11 | 875 to 900, 906 to 910 | How malloc works, and common memory bugs in C |
-  | 7 | 10.1 to 10.11 | 926 to 948 | Unix I/O: file descriptors, sharing, redirection |
+  | 2 | 3.2 to 3.10 | 205 to 328 | What C becomes: registers, control flow, the stack and procedure calls, arrays, structs and alignment, buffer overflows |
+  | 3 | Chapter 5 | 534 to 604 | Performance: what the compiler cannot optimize, how an out-of-order processor runs code, branch misprediction, profiling |
+  | 4 | 6.2 to 6.6 | 640 to 683 | Locality, the memory hierarchy, caches, and cache-friendly code |
+  | 5 | 8.1 to 8.5.4 | 759 to 801 | Exceptions and system calls, processes, context switches, fork and exec, signal basics |
+  | 6 | 9.1 to 9.9, 9.11 | 839 to 900, 906 to 910 | Virtual memory: page tables, the TLB, memory mapping, how malloc works, common memory bugs |
+  | 7 | 10.1 to 10.11 | 926 to 948 | Unix I/O: file descriptors, short counts, sharing, redirection |
   | 8 | 11.1 to 11.4 | 954 to 983 | Networking: the client-server model, IP addresses and ports, the sockets interface |
-  | 9 | 12.1 to 12.5 | 1009 to 1048 | Concurrency with processes and threads, shared variables, synchronization |
+  | 9 | 12.1 to 12.5, 12.7 | 1009 to 1048, 1056 to 1065 | Concurrency: processes, I/O multiplexing, threads, synchronization, thread safety, races, deadlocks |
 
-  Second pass, 207 pages: 2.1 to 2.4 (pages 70 to 161, integer and floating-point representation and arithmetic),
-  chapter 5 (534 to 604, optimizing program performance), 7.1 to 7.9 (707 to 733, linking and loading), 12.6 to 12.7
-  (1049 to 1065, parallelism and thread safety).
+  Second pass, 144 pages: 2.1 to 2.4 (pages 70 to 161, bytes, integers and floating point), 7.1 to 7.10 (707 to 736,
+  linking, loading and shared libraries), 8.5.5 to 8.5.7 (802 to 816, writing signal handlers), 12.6 (1049 to 1055,
+  threads for parallelism).
 
-  Left out: chapter 4 (processor design, covered by CMSC411), 3.11 (floating-point machine code), 11.5 and 11.6 (web
-  servers), 6.1 (storage technologies).
+  Left out: chapter 4 (building a processor in a hardware description language, covered by CMSC411), 3.11
+  (floating-point machine code), 6.1 (storage technologies), 7.11 to 7.14, 8.6, 9.10 (garbage collection), 11.5 and
+  11.6 (web servers).
 
 Dated entries are in the [reading log](../log.md).
