@@ -18,7 +18,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   Plan: a selective read, not cover to cover. The selection follows the readings of CMU's 15-213, the course the book
   was written for, cut down to what a C and C++ programmer needs. Pages are from the third global edition.
 
-  First pass, 383 pages:
+  First pass, 413 pages:
 
   | Order | Sections | Pages | Topic |
   |---|---|---|---|
@@ -29,13 +29,14 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   | 5 | 9.1 to 9.8 | 839 to 874 | Virtual memory: page tables, address translation, the TLB, memory mapping |
   | 6 | 9.9 and 9.11 | 875 to 900, 906 to 910 | How malloc works, and common memory bugs in C |
   | 7 | 10.1 to 10.11 | 926 to 948 | Unix I/O: file descriptors, sharing, redirection |
-  | 8 | 12.1 to 12.5 | 1009 to 1048 | Concurrency with processes and threads, shared variables, synchronization |
+  | 8 | 11.1 to 11.4 | 954 to 983 | Networking: the client-server model, IP addresses and ports, the sockets interface |
+  | 9 | 12.1 to 12.5 | 1009 to 1048 | Concurrency with processes and threads, shared variables, synchronization |
 
-  Second pass, 189 pages: 2.1 to 2.3 (pages 70 to 143, integer representation and arithmetic), chapter 5 (534 to 604,
-  optimizing program performance), 7.1 to 7.9 (707 to 733, linking and loading), 12.6 to 12.7 (1049 to 1065, parallelism
-  and thread safety).
+  Second pass, 207 pages: 2.1 to 2.4 (pages 70 to 161, integer and floating-point representation and arithmetic),
+  chapter 5 (534 to 604, optimizing program performance), 7.1 to 7.9 (707 to 733, linking and loading), 12.6 to 12.7
+  (1049 to 1065, parallelism and thread safety).
 
-  Left out: chapter 4 (processor design, covered by CMSC411), 2.4 and 3.11 (floating point), chapter 11 (network
-  programming), 6.1 (storage technologies).
+  Left out: chapter 4 (processor design, covered by CMSC411), 3.11 (floating-point machine code), 11.5 and 11.6 (web
+  servers), 6.1 (storage technologies).
 
 Dated entries are in the [reading log](../log.md).
