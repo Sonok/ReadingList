@@ -10,7 +10,7 @@ import html
 import json
 import re
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import matplotlib
@@ -131,16 +131,51 @@ for b in payload["books"]:
     b["name"] = html.escape(b["name"])
 PAGE.write_text(TEMPLATE.read_text().replace("/*DATA*/", json.dumps(payload).replace("</", "<\\/")))
 
-# README table between markers.
-rows = ["| Book | Progress | | Unit |", "|---|---|---|---|"]
-for name, _, unit in BOOKS:
-    pts = series.get(name)
-    if not pts:
-        continue
-    d, done, total = pts[-1]
+# README table between markers: sorted by last logged progress, with an estimated finish for each book.
+# Estimate: page-count books are read one after another in FINISH_ORDER at the pace of the last PACE_DAYS days
+# (pages gained across all page-count books, divided by the days). Books counted in other units need their own
+# recent progress to get a date. Rows where a book's total changed (a re-baseline) are not progress.
+PACE_DAYS = 28
+FINISH_ORDER = ["K&R", "A Tour of C++", "CS:APP", "DDIA", "CP Handbook"]  # reading priority, edit as plans change
+units = {name: unit for name, _, unit in BOOKS}
+
+
+def gains(pts):
+    """(date, amount) for each logged increase; a book's first row counts if it starts above zero."""
+    out = [(pts[0][0], pts[0][1])] if pts[0][1] > 0 else []
+    for (_, d0, t0), (day, d1, t1) in zip(pts, pts[1:]):
+        if t1 == t0 and d1 > d0:
+            out.append((day, d1 - d0))
+    return out
+
+
+since = today - timedelta(days=PACE_DAYS)
+recent = {n: sum(g for day, g in gains(pts) if day > since) for n, pts in series.items()}
+page_pace = sum(v for n, v in recent.items() if units.get(n) == "pages") / PACE_DAYS
+finish, queued = {}, 0
+if page_pace > 0:
+    for n in FINISH_ORDER:
+        if n in series:
+            queued += series[n][-1][2] - series[n][-1][1]
+            finish[n] = today + timedelta(days=queued / page_pace)
+for n, pts in series.items():
+    if units.get(n) != "pages" and recent.get(n, 0) > 0:
+        finish[n] = today + timedelta(days=(pts[-1][2] - pts[-1][1]) / (recent[n] / PACE_DAYS))
+last = {n: (gains(pts)[-1][0] if gains(pts) else None) for n, pts in series.items()}
+
+rows = ["| Book | Progress | | Unit | Last logged | Est. finish |", "|---|---|---|---|---|---|"]
+order = [n for n, _, _ in BOOKS if n in series]
+order.sort(key=lambda n: last[n] or date.min, reverse=True)  # stable: ties keep the BOOKS order
+for name in order:
+    d, done, total = series[name][-1]
     pct = 100 * done / total
     bar = "█" * round(pct / 5) + "░" * (20 - round(pct / 5))
-    rows.append(f"| {name} | `{bar}` | {pct:.0f}% | {done} of {total} {unit} |")
+    logged = f"{last[name]:%b %-d, %Y}" if last[name] else "not started"
+    est = "done" if done >= total else (f"{finish[name]:%b %Y}" if name in finish else "no recent pace")
+    rows.append(f"| {name} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {est} |")
+rows.append("")
+rows.append(f"Sorted by last logged. Estimated finish assumes the pace of the last {PACE_DAYS} days "
+            f"({page_pace:.1f} pages a day) and reading the page-count books in this order: {', '.join(FINISH_ORDER)}.")
 block = "\n".join(rows)
 text = README.read_text()
 new = re.sub(r"(<!-- progress:start -->\n).*?(<!-- progress:end -->)", lambda m: m.group(1) + block + "\n" + m.group(2), text, flags=re.S)

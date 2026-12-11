@@ -9,15 +9,17 @@ What I'm reading to get better at systems programming, quantitative development 
 **[Open the interactive chart](https://sonok.github.io/ReadingList/)** to hover over any day and see what was read.
 
 <!-- progress:start -->
-| Book | Progress | | Unit |
-|---|---|---|---|
-| K&R | `████████████░░░░░░░░` | 58% | 138 of 238 pages |
-| A Tour of C++ | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages |
-| CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages |
-| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages |
-| Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items |
-| TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems |
-| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 1% | 5 of 623 pages |
+| Book | Progress | | Unit | Last logged | Est. finish |
+|---|---|---|---|---|---|
+| K&R | `████████████░░░░░░░░` | 58% | 138 of 238 pages | Dec 11, 2026 | Jan 2027 |
+| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 1% | 5 of 623 pages | Dec 11, 2026 | Feb 2028 |
+| Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items | Oct 18, 2026 | no recent pace |
+| CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Nov 2028 |
+| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Jul 2028 |
+| A Tour of C++ | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | May 2027 |
+| TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems | not started | no recent pace |
+
+Sorted by last logged. Estimated finish assumes the pace of the last 28 days (2.2 pages a day) and reading the page-count books in this order: K&R, A Tour of C++, CS:APP, DDIA, CP Handbook.
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
