@@ -40,6 +40,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 ## Computer Systems: A Programmer's Perspective
 
 - 2026-12-11: Started. 1.1 and 1.2 done (information is bits plus context; how a source file becomes an executable through the preprocessor, compiler, assembler and linker), to the start of 1.3 on page 42. 5 of 623 pages.
+- 2026-12-12: To page 45, 1.3 done (why knowing the compilation system pays off: performance, link-time errors, security holes) and into 1.4 (the shell running hello; hardware organization: buses, I/O devices, main memory, and the processor with its program counter, registers and ALU). 8 of 623 pages.
 
 ## Competitive Programmer's Handbook
 
