@@ -132,11 +132,12 @@ for b in payload["books"]:
     b["name"] = html.escape(b["name"])
 PAGE.write_text(TEMPLATE.read_text().replace("/*DATA*/", json.dumps(payload).replace("</", "<\\/")))
 
-# README table between markers: sorted by last logged progress, with an estimated finish for each book.
-# Estimate: page-count books are read one after another in FINISH_ORDER at the pace of the last PACE_DAYS days
-# (pages gained across all page-count books, divided by the days). Books counted in other units need their own
-# recent progress to get a date. Rows where a book's total changed (a re-baseline) are not progress.
-PACE_DAYS = 28
+# README table between markers: sorted by last logged progress, with two estimated finish dates for each book,
+# one at the pace of the last 7 days and one at the pace of the last 30 days.
+# Estimate: page-count books are read one after another in FINISH_ORDER at the rolling pace (pages gained across
+# all page-count books in the window, divided by its days). Books counted in other units need their own progress
+# inside the window to get a date. Rows where a book's total changed (a re-baseline) are not progress.
+PACE_WINDOWS = (7, 30)
 FINISH_ORDER = ["K&R", "A Tour of C++", "CS:APP", "DDIA", "CP Handbook"]  # reading priority, edit as plans change
 units = {name: unit for name, _, unit in BOOKS}
 
@@ -150,21 +151,28 @@ def gains(pts):
     return out
 
 
-since = today - timedelta(days=PACE_DAYS)
-recent = {n: sum(g for day, g in gains(pts) if day > since) for n, pts in series.items()}
-page_pace = sum(v for n, v in recent.items() if units.get(n) == "pages") / PACE_DAYS
-finish, queued = {}, 0
-if page_pace > 0:
-    for n in FINISH_ORDER:
-        if n in series:
-            queued += series[n][-1][2] - series[n][-1][1]
-            finish[n] = today + timedelta(days=queued / page_pace)
-for n, pts in series.items():
-    if units.get(n) != "pages" and recent.get(n, 0) > 0:
-        finish[n] = today + timedelta(days=(pts[-1][2] - pts[-1][1]) / (recent[n] / PACE_DAYS))
+def estimate(window):
+    """(pages a day, {book: finish date}) at the pace of the last `window` days, today included."""
+    since = today - timedelta(days=window)
+    recent = {n: sum(g for day, g in gains(pts) if day > since) for n, pts in series.items()}
+    pace = sum(v for n, v in recent.items() if units.get(n) == "pages") / window
+    finish, queued = {}, 0
+    if pace > 0:
+        for n in FINISH_ORDER:
+            if n in series:
+                queued += series[n][-1][2] - series[n][-1][1]
+                finish[n] = today + timedelta(days=queued / pace)
+    for n, pts in series.items():
+        if units.get(n) != "pages" and recent.get(n, 0) > 0:
+            finish[n] = today + timedelta(days=(pts[-1][2] - pts[-1][1]) / (recent[n] / window))
+    return pace, finish
+
+
+estimates = [estimate(w) for w in PACE_WINDOWS]
 last = {n: (gains(pts)[-1][0] if gains(pts) else None) for n, pts in series.items()}
 
-rows = ["| Book | Progress | | Unit | Last logged | Est. finish |", "|---|---|---|---|---|---|"]
+rows = ["| Book | Progress | | Unit | Last logged | " + " | ".join(f"Finish at {w}-day pace" for w in PACE_WINDOWS) + " |",
+        "|---|---|---|---|---|" + "---|" * len(PACE_WINDOWS)]
 order = [n for n, _, _ in BOOKS if n in series]
 order.sort(key=lambda n: last[n] or date.min, reverse=True)  # stable: ties keep the BOOKS order
 for name in order:
@@ -172,12 +180,14 @@ for name in order:
     pct = 100 * done / total
     bar = "█" * round(pct / 5) + "░" * (20 - round(pct / 5))
     logged = f"{last[name]:%b %-d, %Y}" if last[name] else "not started"
-    est = "done" if done >= total else (f"{finish[name]:%b %-d, %Y}" if name in finish else "no recent pace")
+    ests = " | ".join("done" if done >= total else (f"{fin[name]:%b %-d, %Y}" if name in fin else "no recent pace")
+                      for _, fin in estimates)
     link = f"[{name}](https://sonok.github.io/ReadingList/#{quote(name)})"  # opens the chart on this book alone
-    rows.append(f"| {link} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {est} |")
+    rows.append(f"| {link} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {ests} |")
 rows.append("")
-rows.append(f"Each book name opens its own chart. Sorted by last logged. Estimated finish assumes the pace of the last {PACE_DAYS} days "
-            f"({page_pace:.1f} pages a day) and reading the page-count books in this order: {', '.join(FINISH_ORDER)}.")
+paces = " and ".join(f"{pace:.1f} pages a day over the last {w} days" for w, (pace, _) in zip(PACE_WINDOWS, estimates))
+rows.append(f"Each book name opens its own chart. Sorted by last logged. The two finish dates use rolling averages: {paces}. "
+            f"Both assume the page-count books are read in this order: {', '.join(FINISH_ORDER)}.")
 block = "\n".join(rows)
 text = README.read_text()
 new = re.sub(r"(<!-- progress:start -->\n).*?(<!-- progress:end -->)", lambda m: m.group(1) + block + "\n" + m.group(2), text, flags=re.S)
