@@ -5,6 +5,7 @@ progress.csv rows: date,book,done,total. Units per book are in BOOKS below (page
 estimate from problems done in ch 2 and 4 plus ch 1 and 3.1; forward progress is logged by page.
 Run after appending a row:  python3 scripts/plot_progress.py
 """
+from urllib.parse import quote
 import csv
 import html
 import json
@@ -172,9 +173,10 @@ for name in order:
     bar = "█" * round(pct / 5) + "░" * (20 - round(pct / 5))
     logged = f"{last[name]:%b %-d, %Y}" if last[name] else "not started"
     est = "done" if done >= total else (f"{finish[name]:%b %-d, %Y}" if name in finish else "no recent pace")
-    rows.append(f"| {name} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {est} |")
+    link = f"[{name}](https://sonok.github.io/ReadingList/#{quote(name)})"  # opens the chart on this book alone
+    rows.append(f"| {link} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {est} |")
 rows.append("")
-rows.append(f"Sorted by last logged. Estimated finish assumes the pace of the last {PACE_DAYS} days "
+rows.append(f"Each book name opens its own chart. Sorted by last logged. Estimated finish assumes the pace of the last {PACE_DAYS} days "
             f"({page_pace:.1f} pages a day) and reading the page-count books in this order: {', '.join(FINISH_ORDER)}.")
 block = "\n".join(rows)
 text = README.read_text()

@@ -19,10 +19,22 @@
   main { max-width: 960px; margin: 0 auto; padding: 28px 16px 40px; }
   h1 { font-size: 22px; margin: 0 0 2px; }
   .sub { color: var(--text2); margin: 0 0 14px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 14px; }
-  .legend li { display: flex; align-items: center; gap: 7px; }
-  .legend b { font-weight: 600; }
+  .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .book {
+    display: block; width: 100%; text-align: left; padding: 9px 11px 10px; cursor: pointer;
+    background: var(--card); color: inherit; font: inherit; border: 1px solid var(--grid); border-radius: 8px;
+  }
+  .book:hover, .book:focus-visible { border-color: var(--text2); outline: none; }
+  .book[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+  .books.focused .book[aria-pressed="false"] { opacity: .55; }
+  .book .name { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .book .name span:last-child { margin-left: auto; }
+  .book .track { height: 6px; margin: 7px 0 6px; border-radius: 3px; background: var(--grid); overflow: hidden; }
+  .book .fill { height: 100%; border-radius: 3px; }
+  .book .meta { color: var(--text2); font-size: 13px; }
   .sw { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .all { margin: 0 0 8px; padding: 0; border: 0; background: none; color: var(--text2); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .all[hidden] { display: none; }
   .wrap { position: relative; }
   svg { display: block; width: 100%; height: auto; touch-action: pan-y; outline: none; }
   svg text { font-family: inherit; fill: var(--text2); font-size: 12px; }
@@ -44,14 +56,15 @@
 <body>
 <main>
   <h1>Reading progress</h1>
-  <p class="sub">Percent of each book complete. Hover or tap a date to see what was read that day.</p>
-  <ul class="legend" id="legend"></ul>
+  <p class="sub" id="sub"></p>
+  <ul class="books" id="books"></ul>
+  <button class="all" id="all" type="button" hidden>&larr; Show all books</button>
   <div class="wrap">
     <svg id="chart" viewBox="0 0 900 430" role="img" tabindex="0"
          aria-label="Line chart of percent complete over time for each book in progress"></svg>
     <div class="tip" id="tip" role="status"></div>
   </div>
-  <p class="hint">Arrow keys step through logged days. The full list is in the
+  <p class="hint">Click a book to see it on its own. Arrow keys step through logged days. The full list is in the
     <a href="https://github.com/Sonok/ReadingList">ReadingList repository</a>.</p>
 </main>
 <script>
@@ -62,6 +75,8 @@ const W = 900, H = 430, M = { l: 46, r: 58, t: 14, b: 30 };
 const svg = document.getElementById("chart"), tip = document.getElementById("tip");
 const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
 const pct = p => 100 * p.done / p.total;
+const lastOf = b => b.points[b.points.length - 1];
+const plain = s => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; };
 const el = (tag, attrs, parent) => {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -70,83 +85,137 @@ const el = (tag, attrs, parent) => {
 };
 const books = DATA.books.filter(b => b.points.length);
 const today = day(DATA.today);
-const x0 = Math.min(...books.map(b => day(b.points[0].d))) - 1;
-const topPct = Math.max(...books.map(b => pct(b.points[b.points.length - 1])));
-const yMax = Math.min(100, (Math.floor(topPct / 10) + 2) * 10);
-const X = d => M.l + (d - x0) / (today - x0) * (W - M.l - M.r);
-const Y = v => H - M.b - v / yMax * (H - M.t - M.b);
 const fmtDate = d => new Date(d * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" });
+const fmtShort = d => new Date(d * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
 
-// Legend row: every book with its current value.
-document.getElementById("legend").innerHTML = books.map(b => {
-  const p = b.points[b.points.length - 1];
-  return `<li><span class="sw" style="background:${b.color}"></span>${b.name} <b>${pct(p).toFixed(0)}%</b></li>`;
+// The day a book last moved forward (a changed total is a re-baseline, not progress).
+function lastGain(b) {
+  let d = b.points[0].done > 0 ? b.points[0].d : null;
+  for (let i = 1; i < b.points.length; i++)
+    if (b.points[i].total === b.points[i - 1].total && b.points[i].done > b.points[i - 1].done) d = b.points[i].d;
+  return d;
+}
+
+// One card per book, most recently read first: where it stands now, and a click shows it on its own.
+const cards = document.getElementById("books"), allBtn = document.getElementById("all"), sub = document.getElementById("sub");
+const order = books.map((b, i) => ({ b, i, g: lastGain(b) })).sort((a, c) => (c.g || "").localeCompare(a.g || "") || a.i - c.i).map(o => o.b);
+cards.innerHTML = order.map(b => {
+  const p = lastOf(b), g = lastGain(b);
+  return `<li><button class="book" type="button" aria-pressed="false" data-book="${books.indexOf(b)}">` +
+    `<div class="name"><span class="sw" style="background:${b.color}"></span><span>${b.name}</span><span>${pct(p).toFixed(0)}%</span></div>` +
+    `<div class="track"><div class="fill" style="width:${pct(p)}%;background:${b.color}"></div></div>` +
+    `<div class="meta">${p.done} of ${p.total} ${b.unit}<br>${g ? "Last read " + fmtShort(day(g)) : "Not started"}</div></button></li>`;
 }).join("");
 
-// Labeled date ranges, shaded behind everything else.
-for (const b of DATA.bands || []) {
-  const xa = X(day(b.from)), xb = X(day(b.to));
-  el("rect", { x: xa, y: M.t, width: xb - xa, height: H - M.b - M.t, fill: "var(--band)" });
-  el("text", { x: (xa + xb) / 2, y: M.t + 20, "text-anchor": "middle" }).textContent = b.label;
+let focus = null;     // the book shown on its own, or null for all books
+let dots = {}, days = [], current = null, X, Y, x0, value;
+
+function niceStep(max) {
+  for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 500]) if (max / s <= 6) return s;
+  return 1000;
 }
 
-// Grid and axes.
-const step = yMax <= 60 ? 10 : 20;
-for (let v = 0; v <= yMax; v += step) {
-  el("line", { x1: M.l, x2: W - M.r, y1: Y(v), y2: Y(v), stroke: "var(--grid)", "stroke-width": 1 });
-  el("text", { x: M.l - 8, y: Y(v) + 4, "text-anchor": "end" }).textContent = v + "%";
-}
-for (let d = Math.ceil(x0); d <= today; d++) {
-  const dt = new Date(d * 864e5);
-  if (dt.getUTCDay() === 1 && Math.floor(d / 7) % 2 === 0)
-    el("text", { x: X(d), y: H - 8, "text-anchor": "middle" }).textContent =
-      dt.toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+function draw() {
+  svg.textContent = "";
+  dots = {}; current = null; tip.classList.remove("on");
+  const shown = focus ? [focus] : books;
+  // All books share a percent axis; a single book is drawn in its own units so small gains stay visible.
+  value = focus ? p => p.done : pct;
+  x0 = Math.min(...shown.map(b => day(b.points[0].d))) - 1;
+  if (today - x0 < 7) x0 = today - 7;
+  const top = Math.max(...shown.map(b => Math.max(...b.points.map(value))));
+  let yMax, step;
+  if (focus) { step = niceStep(Math.max(top, 5) * 1.15); yMax = Math.ceil(Math.max(top, 5) * 1.15 / step) * step; }
+  else { yMax = Math.min(100, (Math.floor(top / 10) + 2) * 10); step = yMax <= 60 ? 10 : 20; }
+  X = d => M.l + (d - x0) / (today - x0) * (W - M.l - M.r);
+  Y = v => H - M.b - v / yMax * (H - M.t - M.b);
+
+  // Labeled date ranges, shaded behind everything else and clipped to the visible dates.
+  for (const b of DATA.bands || []) {
+    const a = Math.max(day(b.from), x0), z = Math.min(day(b.to), today);
+    if (z <= a) continue;
+    el("rect", { x: X(a), y: M.t, width: X(z) - X(a), height: H - M.b - M.t, fill: "var(--band)" });
+    el("text", { x: (X(a) + X(z)) / 2, y: M.t + 20, "text-anchor": "middle" }).textContent = b.label;
+  }
+
+  // Grid and axes.
+  for (let v = 0; v <= yMax; v += step) {
+    el("line", { x1: M.l, x2: W - M.r, y1: Y(v), y2: Y(v), stroke: "var(--grid)", "stroke-width": 1 });
+    el("text", { x: M.l - 8, y: Y(v) + 4, "text-anchor": "end" }).textContent = v + (focus ? "" : "%");
+  }
+  const span = today - x0, every = span > 45 ? 2 : 1;
+  for (let d = Math.ceil(x0); d <= today; d++) {
+    const dt = new Date(d * 864e5);
+    const tick = span <= 16 ? (d - Math.ceil(x0)) % 2 === 1 : dt.getUTCDay() === 1 && Math.floor(d / 7) % every === 0;
+    if (tick) el("text", { x: X(d), y: H - 8, "text-anchor": "middle" }).textContent = fmtShort(d);
+  }
+
+  // Crosshair sits under the lines.
+  svg.cross = el("line", { y1: M.t, y2: H - M.b, stroke: "var(--text2)", "stroke-width": 1, opacity: 0 });
+
+  // Lines, a small dot on every logged day, and a larger dot at the current value.
+  for (const b of shown) {
+    const pts = b.points.map(p => [X(day(p.d)), Y(value(p))]);
+    const last = pts[pts.length - 1];
+    el("path", {
+      d: "M" + pts.concat([[X(today), last[1]]]).map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L"),
+      fill: "none", stroke: b.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+    });
+    b.points.forEach((p, i) => {
+      const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 3, fill: b.color, stroke: "var(--surface)", "stroke-width": 1.5 });
+      (dots[p.d] = dots[p.d] || []).push({ c, b, p, prev: b.points[i - 1] });
+    });
+    el("circle", { cx: X(today), cy: last[1], r: 5, fill: b.color, stroke: "var(--surface)", "stroke-width": 2 });
+  }
+  // Value label at the line end: the book's count when it is alone, the leader's percent otherwise.
+  const lead = shown.reduce((a, b) => value(lastOf(a)) >= value(lastOf(b)) ? a : b);
+  const lt = el("text", { x: X(today) + 10, y: Y(value(lastOf(lead))) + 5, "font-weight": 600 });
+  lt.textContent = focus ? lastOf(lead).done : pct(lastOf(lead)).toFixed(0) + "%";
+  lt.style.fill = "var(--text)"; lt.style.fontSize = "14px";
+  days = Object.keys(dots).sort();
+
+  // Cards and captions follow the selection.
+  cards.classList.toggle("focused", !!focus);
+  cards.querySelectorAll(".book").forEach(c => c.setAttribute("aria-pressed", String(books[c.dataset.book] === focus)));
+  allBtn.hidden = !focus;
+  if (focus) {
+    const p = lastOf(focus);
+    sub.innerHTML = `<b>${focus.name}</b>: ${p.done} of ${p.total} ${focus.unit} (${pct(p).toFixed(0)}%), ${p.total - p.done} to go. Hover or tap a date to see what was read that day.`;
+    svg.setAttribute("aria-label", `Line chart of ${focus.unit} completed over time in ${plain(focus.name)}`);
+  } else {
+    sub.textContent = "Percent of each book complete. Click a book to see it on its own; hover or tap a date to see what was read that day.";
+    svg.setAttribute("aria-label", "Line chart of percent complete over time for each book in progress");
+  }
 }
 
-// Crosshair sits under the lines.
-const cross = el("line", { y1: M.t, y2: H - M.b, stroke: "var(--text2)", "stroke-width": 1, opacity: 0 });
-
-// Lines, a small dot on every logged day, and a larger dot at the current value.
-const dots = {};  // date string -> [{circle, book, point, prev}]
-for (const b of books) {
-  const pts = b.points.map(p => [X(day(p.d)), Y(pct(p))]);
-  const last = pts[pts.length - 1];
-  el("path", {
-    d: "M" + pts.concat([[X(today), last[1]]]).map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L"),
-    fill: "none", stroke: b.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
-  });
-  b.points.forEach((p, i) => {
-    const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 3, fill: b.color, stroke: "var(--surface)", "stroke-width": 1.5 });
-    (dots[p.d] = dots[p.d] || []).push({ c, b, p, prev: b.points[i - 1] });
-  });
-  el("circle", { cx: X(today), cy: last[1], r: 5, fill: b.color, stroke: "var(--surface)", "stroke-width": 2 });
+function setFocus(b, keepHash) {
+  focus = b === focus ? null : b;
+  draw();
+  if (!keepHash) history.replaceState(null, "", focus ? "#" + encodeURIComponent(plain(focus.name)) : location.pathname + location.search);
 }
-const leader = books.reduce((a, b) => pct(a.points[a.points.length - 1]) >= pct(b.points[b.points.length - 1]) ? a : b);
-const lt = el("text", { x: X(today) + 10, y: Y(topPct) + 5, "font-weight": 600 });
-lt.textContent = topPct.toFixed(0) + "%";
-lt.style.fill = "var(--text)"; lt.style.fontSize = "14px";
+cards.addEventListener("click", e => { const c = e.target.closest(".book"); if (c) setFocus(books[c.dataset.book]); });
+allBtn.addEventListener("click", () => setFocus(focus));
 
 // Hover: snap to the nearest logged day, enlarge that day's points, and describe them.
-const days = Object.keys(dots).sort();
-let current = null;
-function show(d, clientX) {
-  if (current) dots[current].forEach(o => o.c.setAttribute("r", 3));
+function show(d) {
+  if (current && dots[current]) dots[current].forEach(o => o.c.setAttribute("r", 3));
   current = d;
+  const cross = svg.cross;
   if (!d) { cross.setAttribute("opacity", 0); tip.classList.remove("on"); return; }
   const x = X(day(d));
   cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("opacity", .45);
   dots[d].forEach(o => o.c.setAttribute("r", 6));
   tip.innerHTML = `<div class="date">${fmtDate(day(d))}</div>` + dots[d].map(({ b, p, prev }) => {
-    const gain = prev ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
+    const gain = prev && prev.total === p.total ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
     return `<div class="row"><span class="sw" style="background:${b.color}"></span><span><b>${b.name}</b> ` +
       `<span class="val">${p.done} of ${p.total} ${b.unit}, ${pct(p).toFixed(0)}%</span>${gain}</span></div>` +
       (p.note ? `<div class="note">${p.note}</div>` : "");
   }).join("");
   tip.classList.add("on");
-  const box = svg.getBoundingClientRect(), px = x / W * box.width;
+  const box = svg.getBoundingClientRect(), wrap = svg.parentNode.getBoundingClientRect(), px = x / W * box.width;
   const tw = tip.offsetWidth, left = px + 14 + tw > box.width ? px - 14 - tw : px + 14;
   tip.style.left = Math.max(0, left) + "px";
-  tip.style.top = Math.max(0, Y(Math.max(...dots[d].map(o => pct(o.p)))) / H * box.height - tip.offsetHeight - 12) + "px";
+  tip.style.top = Math.max(0, box.top - wrap.top + Y(Math.max(...dots[d].map(o => value(o.p)))) / H * box.height - tip.offsetHeight - 12) + "px";
 }
 function nearest(clientX) {
   const box = svg.getBoundingClientRect();
@@ -163,8 +232,12 @@ svg.addEventListener("keydown", e => {
   const i = current ? days.indexOf(current) : days.length;
   show(days[Math.max(0, Math.min(days.length - 1, i + (e.key === "ArrowLeft" ? -1 : 1)))]);
 });
-// A date in the URL (index.html#2026-11-25) opens with that day selected.
-if (dots[location.hash.slice(1)]) show(location.hash.slice(1));
+
+// The URL can open on one book (index.html#CS:APP) or with a day selected (index.html#2026-11-25).
+const hash = decodeURIComponent(location.hash.slice(1));
+const linked = books.find(b => plain(b.name) === hash);
+if (linked) setFocus(linked, true); else draw();
+if (dots[hash]) show(hash);
 </script>
 </body>
 </html>
