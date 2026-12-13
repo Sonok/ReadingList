@@ -11,12 +11,12 @@ What I'm reading to get better at systems programming, quantitative development 
 <!-- progress:start -->
 | Book | Progress | | Unit | Last logged | Est. finish |
 |---|---|---|---|---|---|
-| K&R | `████████████░░░░░░░░` | 61% | 144 of 238 pages | Dec 13, 2026 | Jan 23, 2027 |
-| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 1% | 8 of 623 pages | Dec 12, 2026 | Jan 24, 2028 |
+| K&R | `████████████░░░░░░░░` | 61% | 145 of 238 pages | Dec 13, 2026 | Jan 22, 2027 |
+| CS:APP | `░░░░░░░░░░░░░░░░░░░░` | 1% | 8 of 623 pages | Dec 12, 2026 | Jan 17, 2028 |
 | Quant Primer | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items | Oct 18, 2026 | no recent pace |
-| CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Oct 11, 2028 |
-| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Jun 25, 2028 |
-| A Tour of C++ | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | Apr 30, 2027 |
+| CP Handbook | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Oct 1, 2028 |
+| DDIA | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Jun 15, 2028 |
+| A Tour of C++ | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | Apr 27, 2027 |
 | TraderMath | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems | not started | no recent pace |
 
 Sorted by last logged. Estimated finish assumes the pace of the last 28 days (2.3 pages a day) and reading the page-count books in this order: K&R, A Tour of C++, CS:APP, DDIA, CP Handbook.
