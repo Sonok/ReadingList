@@ -108,7 +108,7 @@ cards.innerHTML = order.map(b => {
 }).join("");
 
 let focus = null;     // the book shown on its own, or null for all books
-let dots = {}, hits = [], days = [], current = null, X, Y, x0, value;
+let dots = {}, hits = [], days = [], current = null, grown = [], X, Y, x0, value;
 
 function niceStep(max) {
   for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 500]) if (max / s <= 6) return s;
@@ -117,7 +117,7 @@ function niceStep(max) {
 
 function draw() {
   svg.textContent = "";
-  dots = {}; hits = []; current = null; tip.classList.remove("on");
+  dots = {}; hits = []; current = null; grown = []; tip.classList.remove("on");
   const shown = focus ? [focus] : books;
   // All books share a percent axis; a single book is drawn in its own units so small gains stay visible.
   value = focus ? p => p.done : pct;
@@ -164,11 +164,11 @@ function draw() {
     b.points.forEach((p, i) => {
       const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 3, fill: b.color, stroke: "var(--surface)", "stroke-width": 1.5 });
       (dots[p.d] = dots[p.d] || []).push({ c, b, p, prev: b.points[i - 1] });
-      hits.push({ x: pts[i][0], y: pts[i][1], d: p.d, b });
+      hits.push({ x: pts[i][0], y: pts[i][1], d: p.d, b, c, r: 3 });
     });
     // The end dot stands for the book's latest entry, whichever day that was.
-    hits.push({ x: X(today), y: last[1], d: lastOf(b).d, b });
-    el("circle", { cx: X(today), cy: last[1], r: 5, fill: b.color, stroke: "var(--surface)", "stroke-width": 2 });
+    const end = el("circle", { cx: X(today), cy: last[1], r: 5, fill: b.color, stroke: "var(--surface)", "stroke-width": 2 });
+    if (lastOf(b).d !== DATA.today) hits.push({ x: X(today), y: last[1], d: lastOf(b).d, b, c: end, r: 5, latest: true });
   }
   // Value label at the line end: the book's count when it is alone, the leader's percent otherwise.
   const lead = shown.reduce((a, b) => value(lastOf(a)) >= value(lastOf(b)) ? a : b);
@@ -199,18 +199,20 @@ function setFocus(b, keepHash) {
 cards.addEventListener("click", e => { const c = e.target.closest(".book"); if (c) setFocus(books[c.dataset.book]); });
 allBtn.addEventListener("click", () => setFocus(focus));
 
-// Hover: snap to the nearest point under the pointer, in both directions, so a book low on the chart can be picked
-// out even on a day another book was logged. That book is listed first, then anything else logged the same day.
-function show(d, book) {
-  if (current && dots[current]) dots[current].forEach(o => o.c.setAttribute("r", 3));
-  current = d;
+// Hover: snap to the point nearest the pointer, in both directions, and describe that one entry: the book under the
+// pointer, on the day it was logged. A book's end dot stands for its latest entry. Stepping with the arrow keys
+// goes day by day instead and lists every book logged on that day.
+function show(hit) {
+  grown.forEach(([c, r]) => c.setAttribute("r", r));
+  grown = [];
+  current = hit ? hit.d : null;
   const cross = svg.cross;
-  if (!d) { cross.setAttribute("opacity", 0); tip.classList.remove("on"); return; }
-  const x = X(day(d));
-  const rows = dots[d].slice().sort((a, c) => (c.b === book) - (a.b === book));
+  if (!hit) { cross.setAttribute("opacity", 0); tip.classList.remove("on"); return; }
+  const rows = hit.b ? dots[hit.d].filter(o => o.b === hit.b) : dots[hit.d];
+  const x = hit.x, y = hit.b ? hit.y : Y(Math.max(...rows.map(o => value(o.p))));
   cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("opacity", .45);
-  rows.forEach(o => o.c.setAttribute("r", !book || o.b === book ? 6 : 4.5));
-  tip.innerHTML = `<div class="date">${fmtDate(day(d))}</div>` + rows.map(({ b, p, prev }) => {
+  (hit.b ? [[hit.c, hit.r]] : rows.map(o => [o.c, 3])).forEach(([c, r]) => { c.setAttribute("r", r * 2 - (r > 3 ? 3 : 0)); grown.push([c, r]); });
+  tip.innerHTML = `<div class="date">${fmtDate(day(hit.d))}${hit.latest ? ' <span class="val">&middot; latest entry</span>' : ""}</div>` + rows.map(({ b, p, prev }) => {
     const gain = prev && prev.total === p.total ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
     return `<div class="row"><span class="sw" style="background:${b.color}"></span><span><b>${b.name}</b> ` +
       `<span class="val">${p.done} of ${p.total} ${b.unit}, ${pct(p).toFixed(0)}%</span>${gain}</span></div>` +
@@ -219,7 +221,7 @@ function show(d, book) {
   tip.classList.add("on");
   const box = svg.getBoundingClientRect(), wrap = svg.parentNode.getBoundingClientRect(), px = x / W * box.width;
   const tw = tip.offsetWidth, th = tip.offsetHeight, left = px + 14 + tw > box.width ? px - 14 - tw : px + 14;
-  const py = box.top - wrap.top + Y(value(rows[0].p)) / H * box.height;
+  const py = box.top - wrap.top + y / H * box.height;
   tip.style.left = Math.max(0, left) + "px";
   tip.style.top = Math.max(0, Math.min(py - th / 2, box.top - wrap.top + box.height - th)) + "px";
 }
@@ -228,22 +230,32 @@ function nearest(e) {
   const sx = (e.clientX - box.left) / box.width * W, sy = (e.clientY - box.top) / box.height * H;
   return hits.reduce((a, b) => (a.x - sx) ** 2 + (a.y - sy) ** 2 <= (b.x - sx) ** 2 + (b.y - sy) ** 2 ? a : b);
 }
-svg.addEventListener("pointermove", e => { const h = nearest(e); show(h.d, h.b); });
-svg.addEventListener("pointerdown", e => { const h = nearest(e); show(h.d, h.b); });
+const byDay = d => ({ d, b: null, x: X(day(d)) });
+svg.addEventListener("pointermove", e => show(nearest(e)));
+svg.addEventListener("pointerdown", e => show(nearest(e)));
 svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") show(null); });
 svg.addEventListener("blur", () => show(null));
 svg.addEventListener("keydown", e => {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   e.preventDefault();
   const i = current ? days.indexOf(current) : days.length;
-  show(days[Math.max(0, Math.min(days.length - 1, i + (e.key === "ArrowLeft" ? -1 : 1)))]);
+  show(byDay(days[Math.max(0, Math.min(days.length - 1, i + (e.key === "ArrowLeft" ? -1 : 1)))]));
 });
 
 // The URL can open on one book (index.html#CS:APP) or with a day selected (index.html#2026-11-25).
 const hash = decodeURIComponent(location.hash.slice(1));
 const linked = books.find(b => plain(b.name) === hash);
 if (linked) setFocus(linked, true); else draw();
-if (dots[hash]) show(hash);
+if (dots[hash]) show(byDay(hash));
+
+// Browsers keep this page for ten minutes. Ask the server for the current copy, and if it is a newer build than
+// the one on screen, load that one under a fresh address so the stale copy is never shown for long.
+fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(r => r.text()).then(t => {
+  const m = t.match(/"build": "([^"]+)"/);
+  if (!m || m[1] <= DATA.build || sessionStorage.getItem("build") === m[1]) return;
+  sessionStorage.setItem("build", m[1]);
+  location.replace(location.pathname + "?v=" + encodeURIComponent(m[1]) + location.hash);
+}).catch(() => {});
 </script>
 </body>
 </html>

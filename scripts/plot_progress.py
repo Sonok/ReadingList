@@ -11,7 +11,7 @@ import html
 import json
 import re
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import matplotlib
@@ -122,6 +122,7 @@ for line in LOG.read_text().splitlines():
     elif book and (m := re.match(r"- (\d{4}-\d{2}-\d{2}): (.*)", line)):
         notes[book][m.group(1)] = m.group(2)
 payload = {"today": today.isoformat(),
+           "build": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),  # lets an open page notice a newer copy
            "bands": [{"from": b0.isoformat(), "to": b1.isoformat(), "label": html.escape(text)} for b0, b1, text in BANDS],
            "books": [
     {"name": name, "color": color, "unit": unit, "points": [
