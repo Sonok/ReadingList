@@ -108,7 +108,7 @@ cards.innerHTML = order.map(b => {
 }).join("");
 
 let focus = null;     // the book shown on its own, or null for all books
-let dots = {}, days = [], current = null, X, Y, x0, value;
+let dots = {}, hits = [], days = [], current = null, X, Y, x0, value;
 
 function niceStep(max) {
   for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 500]) if (max / s <= 6) return s;
@@ -117,7 +117,7 @@ function niceStep(max) {
 
 function draw() {
   svg.textContent = "";
-  dots = {}; current = null; tip.classList.remove("on");
+  dots = {}; hits = []; current = null; tip.classList.remove("on");
   const shown = focus ? [focus] : books;
   // All books share a percent axis; a single book is drawn in its own units so small gains stay visible.
   value = focus ? p => p.done : pct;
@@ -164,7 +164,10 @@ function draw() {
     b.points.forEach((p, i) => {
       const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 3, fill: b.color, stroke: "var(--surface)", "stroke-width": 1.5 });
       (dots[p.d] = dots[p.d] || []).push({ c, b, p, prev: b.points[i - 1] });
+      hits.push({ x: pts[i][0], y: pts[i][1], d: p.d, b });
     });
+    // The end dot stands for the book's latest entry, whichever day that was.
+    hits.push({ x: X(today), y: last[1], d: lastOf(b).d, b });
     el("circle", { cx: X(today), cy: last[1], r: 5, fill: b.color, stroke: "var(--surface)", "stroke-width": 2 });
   }
   // Value label at the line end: the book's count when it is alone, the leader's percent otherwise.
@@ -196,16 +199,18 @@ function setFocus(b, keepHash) {
 cards.addEventListener("click", e => { const c = e.target.closest(".book"); if (c) setFocus(books[c.dataset.book]); });
 allBtn.addEventListener("click", () => setFocus(focus));
 
-// Hover: snap to the nearest logged day, enlarge that day's points, and describe them.
-function show(d) {
+// Hover: snap to the nearest point under the pointer, in both directions, so a book low on the chart can be picked
+// out even on a day another book was logged. That book is listed first, then anything else logged the same day.
+function show(d, book) {
   if (current && dots[current]) dots[current].forEach(o => o.c.setAttribute("r", 3));
   current = d;
   const cross = svg.cross;
   if (!d) { cross.setAttribute("opacity", 0); tip.classList.remove("on"); return; }
   const x = X(day(d));
+  const rows = dots[d].slice().sort((a, c) => (c.b === book) - (a.b === book));
   cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("opacity", .45);
-  dots[d].forEach(o => o.c.setAttribute("r", 6));
-  tip.innerHTML = `<div class="date">${fmtDate(day(d))}</div>` + dots[d].map(({ b, p, prev }) => {
+  rows.forEach(o => o.c.setAttribute("r", !book || o.b === book ? 6 : 4.5));
+  tip.innerHTML = `<div class="date">${fmtDate(day(d))}</div>` + rows.map(({ b, p, prev }) => {
     const gain = prev && prev.total === p.total ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
     return `<div class="row"><span class="sw" style="background:${b.color}"></span><span><b>${b.name}</b> ` +
       `<span class="val">${p.done} of ${p.total} ${b.unit}, ${pct(p).toFixed(0)}%</span>${gain}</span></div>` +
@@ -213,17 +218,18 @@ function show(d) {
   }).join("");
   tip.classList.add("on");
   const box = svg.getBoundingClientRect(), wrap = svg.parentNode.getBoundingClientRect(), px = x / W * box.width;
-  const tw = tip.offsetWidth, left = px + 14 + tw > box.width ? px - 14 - tw : px + 14;
+  const tw = tip.offsetWidth, th = tip.offsetHeight, left = px + 14 + tw > box.width ? px - 14 - tw : px + 14;
+  const py = box.top - wrap.top + Y(value(rows[0].p)) / H * box.height;
   tip.style.left = Math.max(0, left) + "px";
-  tip.style.top = Math.max(0, box.top - wrap.top + Y(Math.max(...dots[d].map(o => value(o.p)))) / H * box.height - tip.offsetHeight - 12) + "px";
+  tip.style.top = Math.max(0, Math.min(py - th / 2, box.top - wrap.top + box.height - th)) + "px";
 }
-function nearest(clientX) {
+function nearest(e) {
   const box = svg.getBoundingClientRect();
-  const d = x0 + ((clientX - box.left) / box.width * W - M.l) / (W - M.l - M.r) * (today - x0);
-  return days.reduce((a, b) => Math.abs(day(a) - d) <= Math.abs(day(b) - d) ? a : b);
+  const sx = (e.clientX - box.left) / box.width * W, sy = (e.clientY - box.top) / box.height * H;
+  return hits.reduce((a, b) => (a.x - sx) ** 2 + (a.y - sy) ** 2 <= (b.x - sx) ** 2 + (b.y - sy) ** 2 ? a : b);
 }
-svg.addEventListener("pointermove", e => show(nearest(e.clientX)));
-svg.addEventListener("pointerdown", e => show(nearest(e.clientX)));
+svg.addEventListener("pointermove", e => { const h = nearest(e); show(h.d, h.b); });
+svg.addEventListener("pointerdown", e => { const h = nearest(e); show(h.d, h.b); });
 svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") show(null); });
 svg.addEventListener("blur", () => show(null));
 svg.addEventListener("keydown", e => {
