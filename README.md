@@ -9,7 +9,7 @@ What I'm reading to get better at systems programming, quantitative development 
 **[Open the interactive chart](https://sonok.github.io/ReadingList/)** to hover over any day and see what was read.
 
 <!-- progress:start -->
-| Book | Progress | | Unit | Last logged | Finish at 7-day pace | Finish at 30-day pace |
+| Book | Progress | | Unit | Last logged | Finish, 7-day rolling avg | Finish, 30-day rolling avg |
 |---|---|---|---|---|---|---|
 | [K&R](https://sonok.github.io/ReadingList/#K%26R) | `████████████░░░░░░░░` | 61% | 145 of 238 pages | Dec 13, 2026 | Jan 3, 2027 | Jan 21, 2027 |
 | [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `░░░░░░░░░░░░░░░░░░░░` | 1% | 8 of 623 pages | Dec 12, 2026 | Jul 18, 2027 | Jan 9, 2028 |

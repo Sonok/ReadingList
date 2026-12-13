@@ -172,7 +172,7 @@ def estimate(window):
 estimates = [estimate(w) for w in PACE_WINDOWS]
 last = {n: (gains(pts)[-1][0] if gains(pts) else None) for n, pts in series.items()}
 
-rows = ["| Book | Progress | | Unit | Last logged | " + " | ".join(f"Finish at {w}-day pace" for w in PACE_WINDOWS) + " |",
+rows = ["| Book | Progress | | Unit | Last logged | " + " | ".join(f"Finish, {w}-day rolling avg" for w in PACE_WINDOWS) + " |",
         "|---|---|---|---|---|" + "---|" * len(PACE_WINDOWS)]
 order = [n for n, _, _ in BOOKS if n in series]
 order.sort(key=lambda n: last[n] or date.min, reverse=True)  # stable: ties keep the BOOKS order
