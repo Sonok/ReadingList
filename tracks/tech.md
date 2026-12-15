@@ -35,5 +35,8 @@ Algorithms and data systems.
 - [ ] **AI Engineering** by Chip Huyen, 1st edition (Tier 3)
   Building applications on top of foundation models: evaluation, prompting, retrieval and agents, finetuning, and
   inference optimization. The inference chapter also goes with the [HPC and ML inference track](hpc.md).
+- [ ] **A Philosophy of Software Design, 2nd edition** by John Ousterhout (Tier 3)
+  What makes code simple or complex: deep modules, information hiding, and recognizing a poor design. For judging
+  code as well as writing it.
 
 Dated entries are in the [reading log](../log.md).
