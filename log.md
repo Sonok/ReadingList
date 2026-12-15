@@ -45,6 +45,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-12-12: To page 45, 1.3 done (why knowing the compilation system pays off: performance, link-time errors, security holes) and into 1.4 (the shell running hello; hardware organization: buses, I/O devices, main memory, and the processor with its program counter, registers and ALU). 8 of 623 pages.
 - 2026-12-13: To page 47, 1.4 done (the four things a processor does: load, store, operate and jump; running hello traced through the hardware, from the typed command to the string on the display) and at the start of 1.5 (caches matter). 10 of 623 pages.
 - 2026-12-14: Through page 50, 1.5 and 1.6 done (caches matter: small fast SRAM caches between the processor and the slower DRAM main memory, and why SRAM is static and DRAM needs refreshing; the memory hierarchy, where each level holds copies of data fetched from the slower level below it, from registers down to remote storage), and into the opening of 1.7 (the operating system manages the hardware). 14 of 623 pages.
+- 2026-12-15: Through page 53, 1.7.1 and 1.7.2 done (processes, context switching and what state is saved and restored, the kernel and system calls, threads), to virtual memory on page 54. 17 of 623 pages.
 
 ## Competitive Programmer's Handbook
 
