@@ -44,6 +44,13 @@ University of Maryland courses for spring 2027 that go with the tracks.
 | CMSC764 / AMSC764 | Advanced Numerical Optimization (graduate) | [quant research](tracks/quant-research.md) |
 | MATH611 | Combinatorics (graduate) | [quant research](tracks/quant-research.md) |
 
+## Milestones for 2027
+
+| By | Finish |
+|---|---|
+| February 15 | K&R, and CS:APP chapters 1 to 3 (the system overview, data representation, machine-level code) |
+| May 31 | A Tour of C++, and the rest of the CS:APP selection |
+
 ## Goal: five books by December 31, 2027
 
 1. The C Programming Language (K&R)
