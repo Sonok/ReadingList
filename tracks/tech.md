@@ -32,5 +32,8 @@ Algorithms and data systems.
   streaming systems), chapter 14 (ethics), and the tail ends of chapters 4, 8 and 9 (full-text and vector indexes,
   distributed transactions across systems, Byzantine faults, formal methods).
   Status: 25 of 374 pages. Chapter 1 done, chapter 2 next from its first page. Resumes after K&R and A Tour of C++.
+- [ ] **AI Engineering** by Chip Huyen, 1st edition (Tier 3)
+  Building applications on top of foundation models: evaluation, prompting, retrieval and agents, finetuning, and
+  inference optimization. The inference chapter also goes with the [HPC and ML inference track](hpc.md).
 
 Dated entries are in the [reading log](../log.md).
