@@ -33,6 +33,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-12-11: To page 136, 7.1 done (standard input and output: redirection with < and >, pipes, and the program unchanged either way), then to page 138, 7.2 done (formatted output: printf conversions, printf("%s", s) over printf(s), and sprintf into a buffer that must be big enough).
 - 2026-12-12: To page 139, 7.3 done (variable-length argument lists: minprintf with va_list, va_start, va_arg and va_end, and va_arg as a macro that takes a type name), then to page 141, 7.4 done (formatted input: scanf, sscanf and fscanf, every argument a pointer, the h, l and L size prefixes, field widths and assignment suppression).
 - 2026-12-13: To page 144, 7.5 done (file access: fopen turning a file name into a FILE pointer, getc and putc, fclose, cat over named files, and stdin, stdout and stderr as streams opened before main; stdio buffering and why stderr is unbuffered), then to page 145, 7.6 done (error handling: cat rewritten to report on stderr so messages survive redirection, exit and the status the shell sees, return against exit, ferror and feof, and fflush).
+- 2026-12-15: To page 151, 7.7 and 7.8 done, finishing chapter 7 (line input and output: fgets and fputs, why fgets keeps the newline and gets is unsafe; string functions, running other programs with system, malloc, calloc and free and what may be freed, rand and RAND_MAX; file descriptors and the cost of a system call), to the start of chapter 8.
 
 ## A Tour of C++
 
