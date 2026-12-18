@@ -131,8 +131,9 @@ function draw() {
   Y = v => H - M.b - v / yMax * (H - M.t - M.b);
 
   // Labeled date ranges, shaded behind everything else and clipped to the visible dates.
+  // Half a day of padding each side, so a one-day band has width.
   for (const b of DATA.bands || []) {
-    const a = Math.max(day(b.from), x0), z = Math.min(day(b.to), today);
+    const a = Math.max(day(b.from) - 0.5, x0), z = Math.min(day(b.to) + 0.5, today);
     if (z <= a) continue;
     el("rect", { x: X(a), y: M.t, width: X(z) - X(a), height: H - M.b - M.t, fill: "var(--band)" });
     el("text", { x: (X(a) + X(z)) / 2, y: M.t + 20, "text-anchor": "middle" }).textContent = b.label;

@@ -46,7 +46,8 @@ BOOKS = [
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).
 BANDS = [(date(2026, 10, 19), date(2026, 11, 11), "Interview prep"),
-         (date(2026, 11, 27), date(2026, 12, 3), "Sick → onsite")]
+         (date(2026, 11, 27), date(2026, 12, 3), "Sick → onsite"),
+         (date(2026, 12, 17), date(2026, 12, 17), "Interview")]
 BAND = "#f4f3ef"
 
 series = defaultdict(list)
@@ -92,7 +93,8 @@ ax.annotate(f"{top:.0f}%", (xt, top), xytext=(9, 0), textcoords="offset points",
             fontsize=11, fontweight="bold", color=TEXT, annotation_clip=False)
 
 for b0, b1, text in BANDS:
-    ax.axvspan(b0, b1, color=BAND, lw=0, zorder=0.5)
+    # Half a day of padding each side, so a band covers its whole first and last day and a one-day band has width.
+    ax.axvspan(mdates.date2num(b0) - 0.5, mdates.date2num(b1) + 0.5, color=BAND, lw=0, zorder=0.5)
     ax.text(mdates.date2num(b0) + (b1 - b0).days / 2, ax.get_ylim()[1] * 0.955, text, ha="center", va="center",
             fontsize=9, color=TEXT2, zorder=2)
 
