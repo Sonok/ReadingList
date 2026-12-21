@@ -1,0 +1,39 @@
+# Reruns the chart script once a day so the rolling averages and finish dates in the README and on the
+# chart stay current on days with nothing logged. The script measures its 7- and 30-day windows back from today.
+name: Refresh progress chart
+
+on:
+  schedule:
+    - cron: "17 10 * * *"  # 10:17 UTC, early morning US Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: macos-latest  # same fonts as the local runs, so progress.png does not change look between the two
+    env:
+      TZ: America/New_York  # "today" in the script follows the reader's clock, not UTC
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib==3.10.8
+      - run: python3 scripts/plot_progress.py
+      - name: Commit if anything changed
+        run: |
+          git add README.md index.html progress.png
+          if git diff --cached --quiet; then
+            echo "Nothing to refresh."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Refresh chart and finish estimates"
+          git push
