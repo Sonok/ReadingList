@@ -62,7 +62,9 @@ for k, v in series.items():
             byday[d] = (done, total)
     series[k] = sorted((d, done, total) for d, (done, total) in byday.items())
 
-today = date.today()
+# The day rolls over at 4 a.m., not midnight: reading done after midnight belongs to the evening it continues,
+# and the chart should not open a new, empty day while that session is still going.
+today = (datetime.now() - timedelta(hours=4)).date()
 plt.rcParams["font.family"] = ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"]
 fig, ax = plt.subplots(figsize=(9, 4.6), dpi=200)
 fig.patch.set_facecolor("white")
