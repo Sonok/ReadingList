@@ -50,6 +50,7 @@ Dated entries for each book in progress. Page counts are pages finished. The cha
 - 2026-12-14: Through page 50, 1.5 and 1.6 done (caches matter: small fast SRAM caches between the processor and the slower DRAM main memory, and why SRAM is static and DRAM needs refreshing; the memory hierarchy, where each level holds copies of data fetched from the slower level below it, from registers down to remote storage), and into the opening of 1.7 (the operating system manages the hardware). 14 of 623 pages.
 - 2026-12-15: Through page 53, 1.7.1 and 1.7.2 done (processes, context switching and what state is saved and restored, the kernel and system calls, threads), to virtual memory on page 54. 17 of 623 pages.
 - 2026-12-16: Through page 59, 1.7.3 to 1.9.1 done, talked through aloud (virtual memory and the layout of a process address space, files, networks as another I/O device, Amdahl's law), to concurrency and parallelism in 1.9.2. 23 of 623 pages.
+- 2026-12-20: Through page 61, thread-level concurrency in 1.9.2 done (uniprocessors against multiprocessors, with multi-core and hyperthreading as two kinds of multiprocessor; a multi-core chip as cores with private registers, L1 and L2 caches sharing an L3 cache and main memory; hyperthreading as one core holding two sets of registers and program counters over shared execution hardware, switching between threads every cycle where a context switch costs about 20,000), to instruction-level parallelism on page 62. 25 of 623 pages.
 
 ## Competitive Programmer's Handbook
 
