@@ -38,7 +38,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   Left out: chapter 4 (building a processor in a hardware description language, covered by CMSC411), 3.11
   (floating-point machine code), 6.1 (storage technologies), 7.11 to 7.14, 8.6, 9.10 (garbage collection), 11.5 and
   11.6 (web servers).
-  Status: 35 of 623 pages, chapter 1 done, in 2.1, section 2.1.3 on page 78 next.
+  Status: 38 of 623 pages, chapter 1 done, in 2.1.3, page 81 next.
 
 Possible later addition (Tier 3, not scheduled): networking basics beyond CS:APP chapter 11, from chapters 1 and 3 of
 Computer Networking: A Top-Down Approach (Kurose and Ross) and Beej's Guide to Network Programming.
