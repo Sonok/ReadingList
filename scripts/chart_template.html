@@ -154,7 +154,8 @@ function draw() {
   // Crosshair sits under the lines.
   svg.cross = el("line", { y1: M.t, y2: H - M.b, stroke: "var(--text2)", "stroke-width": 1, opacity: 0 });
 
-  // Lines, a small dot on every logged day, and a larger dot at the current value.
+  // Lines, a small dot on every logged day, and a larger dot on the latest one. The line carries on flat to
+  // today with no dot of its own, so each logged day is drawn once.
   for (const b of shown) {
     const pts = b.points.map(p => [X(day(p.d)), Y(value(p))]);
     const last = pts[pts.length - 1];
@@ -163,13 +164,11 @@ function draw() {
       fill: "none", stroke: b.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
     });
     b.points.forEach((p, i) => {
-      const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 3, fill: b.color, stroke: "var(--surface)", "stroke-width": 1.5 });
-      (dots[p.d] = dots[p.d] || []).push({ c, b, p, prev: b.points[i - 1] });
-      hits.push({ x: pts[i][0], y: pts[i][1], d: p.d, b, c, r: 3 });
+      const r = i === pts.length - 1 ? 5 : 3;
+      const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r, fill: b.color, stroke: "var(--surface)", "stroke-width": r === 5 ? 2 : 1.5 });
+      (dots[p.d] = dots[p.d] || []).push({ c, b, p, r, prev: b.points[i - 1] });
+      hits.push({ x: pts[i][0], y: pts[i][1], d: p.d, b, c, r });
     });
-    // The end dot stands for the book's latest entry, whichever day that was.
-    const end = el("circle", { cx: X(today), cy: last[1], r: 5, fill: b.color, stroke: "var(--surface)", "stroke-width": 2 });
-    if (lastOf(b).d !== DATA.today) hits.push({ x: X(today), y: last[1], d: lastOf(b).d, b, c: end, r: 5, latest: true });
   }
   // Value label at the line end: the book's count when it is alone, the leader's percent otherwise.
   const lead = shown.reduce((a, b) => value(lastOf(a)) >= value(lastOf(b)) ? a : b);
@@ -201,7 +200,7 @@ cards.addEventListener("click", e => { const c = e.target.closest(".book"); if (
 allBtn.addEventListener("click", () => setFocus(focus));
 
 // Hover: snap to the point nearest the pointer, in both directions, and describe that one entry: the book under the
-// pointer, on the day it was logged. A book's end dot stands for its latest entry. Stepping with the arrow keys
+// pointer, on the day it was logged. Stepping with the arrow keys
 // goes day by day instead and lists every book logged on that day.
 function show(hit) {
   grown.forEach(([c, r]) => c.setAttribute("r", r));
@@ -212,8 +211,8 @@ function show(hit) {
   const rows = hit.b ? dots[hit.d].filter(o => o.b === hit.b) : dots[hit.d];
   const x = hit.x, y = hit.b ? hit.y : Y(Math.max(...rows.map(o => value(o.p))));
   cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("opacity", .45);
-  (hit.b ? [[hit.c, hit.r]] : rows.map(o => [o.c, 3])).forEach(([c, r]) => { c.setAttribute("r", r * 2 - (r > 3 ? 3 : 0)); grown.push([c, r]); });
-  tip.innerHTML = `<div class="date">${fmtDate(day(hit.d))}${hit.latest ? ' <span class="val">&middot; latest entry</span>' : ""}</div>` + rows.map(({ b, p, prev }) => {
+  (hit.b ? [[hit.c, hit.r]] : rows.map(o => [o.c, o.r])).forEach(([c, r]) => { c.setAttribute("r", r * 2 - (r > 3 ? 3 : 0)); grown.push([c, r]); });
+  tip.innerHTML = `<div class="date">${fmtDate(day(hit.d))}</div>` + rows.map(({ b, p, prev }) => {
     const gain = prev && prev.total === p.total ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
     return `<div class="row"><span class="sw" style="background:${b.color}"></span><span><b>${b.name}</b> ` +
       `<span class="val">${p.done} of ${p.total} ${b.unit}, ${pct(p).toFixed(0)}%</span>${gain}</span></div>` +
