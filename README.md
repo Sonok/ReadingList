@@ -11,15 +11,15 @@ What I'm reading to get better at systems programming, quantitative development 
 <!-- progress:start -->
 | Book | Progress | | Unit | Last logged | Finish, 7-day rolling avg | Finish, 30-day rolling avg |
 |---|---|---|---|---|---|---|
-| [K&R](https://sonok.github.io/ReadingList/#K%26R) | `█████████████░░░░░░░` | 64% | 152 of 238 pages | Dec 18, 2026 | Jan 5, 2027 | Jan 19, 2027 |
-| [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `█░░░░░░░░░░░░░░░░░░░` | 4% | 23 of 623 pages | Dec 16, 2026 | Jul 4, 2027 | Nov 23, 2027 |
+| [K&R](https://sonok.github.io/ReadingList/#K%26R) | `█████████████░░░░░░░` | 65% | 154 of 238 pages | Dec 20, 2026 | Jan 15, 2027 | Jan 23, 2027 |
+| [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `█░░░░░░░░░░░░░░░░░░░` | 4% | 23 of 623 pages | Dec 16, 2026 | Oct 4, 2027 | Dec 22, 2027 |
 | [Quant Primer](https://sonok.github.io/ReadingList/#Quant%20Primer) | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items | Oct 18, 2026 | no recent pace | no recent pace |
-| [CP Handbook](https://sonok.github.io/ReadingList/#CP%20Handbook) | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Nov 12, 2027 | Jul 4, 2028 |
-| [DDIA](https://sonok.github.io/ReadingList/#DDIA) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Sep 18, 2027 | Apr 2, 2028 |
-| [A Tour of C++](https://sonok.github.io/ReadingList/#A%20Tour%20of%20C%2B%2B) | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | Feb 23, 2027 | Apr 12, 2027 |
+| [CP Handbook](https://sonok.github.io/ReadingList/#CP%20Handbook) | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Apr 11, 2028 | Aug 20, 2028 |
+| [DDIA](https://sonok.github.io/ReadingList/#DDIA) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Jan 23, 2028 | May 11, 2028 |
+| [A Tour of C++](https://sonok.github.io/ReadingList/#A%20Tour%20of%20C%2B%2B) | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | Mar 27, 2027 | Apr 23, 2027 |
 | [TraderMath](https://sonok.github.io/ReadingList/#TraderMath) | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems | not started | no recent pace | no recent pace |
 
-Each book name opens its own chart. Sorted by last logged. The two finish dates use rolling averages: 4.6 pages a day over the last 7 days and 2.7 pages a day over the last 30 days. Both assume the page-count books are read in this order: K&R, A Tour of C++, CS:APP, DDIA, CP Handbook.
+Each book name opens its own chart. Sorted by last logged. The two finish dates use rolling averages: 3.1 pages a day over the last 7 days and 2.5 pages a day over the last 30 days. Both assume the page-count books are read in this order: K&R, A Tour of C++, CS:APP, DDIA, CP Handbook.
 <!-- progress:end -->
 
 Data lives in [progress.csv](progress.csv) and dated entries in the [reading log](log.md). After logging, `python3 scripts/plot_progress.py` redraws the chart and this table.
