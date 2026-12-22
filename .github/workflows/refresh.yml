@@ -1,10 +1,13 @@
 # Reruns the chart script once a day so the rolling averages and finish dates in the README and on the
 # chart stay current on days with nothing logged. The script measures its 7- and 30-day windows back from today.
+# GitHub often starts scheduled runs hours late, so a 4:05 a.m. job on the reader's own machine does the same refresh
+# on time and this workflow is the backup for days that machine is off. Whichever runs second finds the chart already
+# built for the day and stops.
 name: Refresh progress chart
 
 on:
   schedule:
-    - cron: "17 10 * * *"  # 10:17 UTC, early morning US Eastern
+    - cron: "5 8,9 * * *"  # 4:05 a.m. US Eastern, in daylight time (08:05 UTC) and standard time (09:05 UTC)
   workflow_dispatch:
 
 permissions:
@@ -21,12 +24,24 @@ jobs:
       TZ: America/New_York  # "today" in the script follows the reader's clock, not UTC
     steps:
       - uses: actions/checkout@v4
+      - name: Stop if the chart is already built for today
+        id: day
+        run: |
+          day=$(date -v-4H +%F)  # the day rolls over at 4 a.m., as in the script
+          if grep -q "\"today\": \"$day\"" index.html; then
+            echo "Already built for $day."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.day.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - run: pip install matplotlib==3.10.8
+        if: steps.day.outputs.skip != 'true'
       - run: python3 scripts/plot_progress.py
+        if: steps.day.outputs.skip != 'true'
       - name: Commit if anything changed
+        if: steps.day.outputs.skip != 'true'
         run: |
           git add README.md index.html progress.png
           if git diff --cached --quiet; then
