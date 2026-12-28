@@ -84,6 +84,7 @@ The chart above tracks all five.
 | [~] | Quant coding problems (50 problems) | TraderMath | [quant dev](tracks/quant-dev.md) |
 | [ ] | Developer courses (137 coding problems) | TraderMath | [quant dev](tracks/quant-dev.md) |
 | [ ] | Computer Architecture: A Quantitative Approach (6th ed.) | John Hennessy, David Patterson | [hpc](tracks/hpc.md) |
+| [ ] | Essays on building and working with AI agents (3 free reads) | Anthropic, Simon Willison | [tech](tracks/tech.md) |
 
 ### Tier 3: later
 
@@ -92,7 +93,6 @@ The chart above tracks all five.
 | [ ] | Introduction to C++ for Financial Engineers: An Object-Oriented Approach | Daniel J. Duffy | [quant dev](tracks/quant-dev.md) |
 | [ ] | Programming Massively Parallel Processors (4th ed.) | Wen-mei Hwu, David Kirk, Izzat El Hajj | [hpc](tracks/hpc.md) |
 | [ ] | Performance Analysis and Tuning on Modern CPUs | Denis Bakhvalov | [hpc](tracks/hpc.md) |
-| [ ] | Essays on building and working with AI agents (3 free reads) | Anthropic, Simon Willison | [tech](tracks/tech.md) |
 | [ ] | AI Engineering | Chip Huyen | [tech](tracks/tech.md) |
 | [ ] | A Philosophy of Software Design (2nd ed.) | John Ousterhout | [tech](tracks/tech.md) |
 | [ ] | Introduction to Mathematical Statistics (7th ed., 2012) | Robert V. Hogg, Joseph McKean, Allen T. Craig | [quant research](tracks/quant-research.md) |

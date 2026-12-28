@@ -32,7 +32,7 @@ Algorithms and data systems.
   streaming systems), chapter 14 (ethics), and the tail ends of chapters 4, 8 and 9 (full-text and vector indexes,
   distributed transactions across systems, Byzantine faults, formal methods).
   Status: 25 of 374 pages. Chapter 1 done, chapter 2 next from its first page. Resumes after K&R and A Tour of C++.
-- [ ] **Essays on building and working with AI agents** (Tier 3)
+- [ ] **Essays on building and working with AI agents** (Tier 2)
   Short, free reads on how agents are orchestrated and how to work with coding agents. They go before AI Engineering.
   - [ ] [Building effective agents](https://www.anthropic.com/research/building-effective-agents), Anthropic.
     The common orchestration patterns, and when a single agent is the better choice.
