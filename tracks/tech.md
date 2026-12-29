@@ -46,6 +46,20 @@ Algorithms and data systems.
 - [ ] **An Illustrated Guide to AI Agents** by Maarten Grootendorst and Jay Alammar, 1st edition (Tier 3)
   How agents built on language models work: tools, memory, planning, and multi-agent systems, with a small agent
   built from scratch. Goes deeper on agents than the one chapter in AI Engineering, so it is read after it.
+  Selective plan, about 150 of the 400 print pages, in this order:
+
+  | Step | Read | Covers |
+  |---|---|---|
+  | 1 | Chapter 1 | What an agent is, and the terms the other chapters use |
+  | 2 | Chapter 4, context engineering section | Deciding what goes into the model's context |
+  | 3 | Chapter 5 | Tool use, the Model Context Protocol, skills |
+  | 4 | Chapter 7 | Evaluating agents: outcomes, trajectories, reliability, building evals |
+  | 5 | Chapter 8 | Multi-agent systems and orchestration, deep research agents |
+  | 6 | Chapter 10, building code agents section | How coding agents are put together |
+
+  Left out: chapters 2 and 3 (how language models and reasoning models work internally), the rest of chapter 4
+  (short-term and long-term memory), chapter 6 (planning and reflection), chapter 9 (multi-modal models), and the
+  code-model half of chapter 10.
 - [ ] **A Philosophy of Software Design, 2nd edition** by John Ousterhout (Tier 3)
   What makes code simple or complex: deep modules, information hiding, and recognizing a poor design. For judging
   code as well as writing it.
