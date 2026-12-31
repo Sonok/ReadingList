@@ -41,7 +41,7 @@ BOOKS = [
     ("DDIA", "#eda100", "pages"),  # from 2026-12-11: the selective plan in tracks/tech.md, 374 pages, counted as pages read; earlier rows are page numbers out of about 600
     ("Quant Primer", "#d6336c", "items"),  # Bester, An Interview Primer for Quantitative Finance: 39 questions (41 numbered minus R questions 3 and 36) + 19 reading sections = 58 items (switched from 92 pages on 2026-10-18)
     ("TraderMath", "#0e9aa7", "problems"),  # coding problems linked from the two developer courses: Programming for Quantitative Developers (81) + Systems Programming for Trading (66), 10 shared = 137 distinct (counted 2026-12-08)
-    ("CS:APP", "#7c9a1e", "pages"),  # the selective plan in tracks/systems.md: 623 pages, counted as pages read, not page number
+    ("CS:APP", "#7c9a1e", "pages"),  # the selective plan in tracks/systems.md: 507 pages, counted as pages read, not page number
 ]
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).

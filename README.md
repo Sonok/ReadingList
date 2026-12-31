@@ -11,11 +11,11 @@ What I'm reading to get better at systems programming, quantitative development 
 <!-- progress:start -->
 | Book | Progress | | Unit | Last logged | Finish, 7-day rolling avg | Finish, 30-day rolling avg |
 |---|---|---|---|---|---|---|
-| [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `█░░░░░░░░░░░░░░░░░░░` | 6% | 37 of 623 pages | Dec 21, 2026 | no recent pace | Dec 21, 2027 |
+| [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 37 of 507 pages | Dec 21, 2026 | no recent pace | Nov 5, 2027 |
 | [K&R](https://sonok.github.io/ReadingList/#K%26R) | `█████████████░░░░░░░` | 65% | 155 of 238 pages | Dec 20, 2026 | no recent pace | Feb 1, 2027 |
 | [Quant Primer](https://sonok.github.io/ReadingList/#Quant%20Primer) | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items | Oct 18, 2026 | no recent pace | no recent pace |
-| [CP Handbook](https://sonok.github.io/ReadingList/#CP%20Handbook) | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | no recent pace | Aug 16, 2028 |
-| [DDIA](https://sonok.github.io/ReadingList/#DDIA) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | no recent pace | May 9, 2028 |
+| [CP Handbook](https://sonok.github.io/ReadingList/#CP%20Handbook) | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | no recent pace | Jul 1, 2028 |
+| [DDIA](https://sonok.github.io/ReadingList/#DDIA) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | no recent pace | Mar 23, 2028 |
 | [A Tour of C++](https://sonok.github.io/ReadingList/#A%20Tour%20of%20C%2B%2B) | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | no recent pace | May 1, 2027 |
 | [TraderMath](https://sonok.github.io/ReadingList/#TraderMath) | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems | not started | no recent pace | no recent pace |
 
@@ -69,7 +69,7 @@ The chart above tracks all five.
 |---|---|---|---|
 | [~] | The C Programming Language (2nd ed.) | Brian Kernighan, Dennis Ritchie | [systems](tracks/systems.md) |
 | [~] | A Tour of C++ | Bjarne Stroustrup | [systems](tracks/systems.md) |
-| [~] | Computer Systems: A Programmer's Perspective (3rd ed.), 623-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
+| [~] | Computer Systems: A Programmer's Perspective (3rd ed.), 507-page selection | Randal Bryant, David O'Hallaron | [systems](tracks/systems.md) |
 | [~] | Competitive Programmer's Handbook (draft, Aug 2019) | Antti Laaksonen | [tech](tracks/tech.md) |
 | [~] | An Interview Primer for Quantitative Finance | Dirk Bester | [quant research](tracks/quant-research.md) |
 
