@@ -88,11 +88,12 @@ const today = day(DATA.today);
 const fmtDate = d => new Date(d * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" });
 const fmtShort = d => new Date(d * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
 
-// The day a book last moved forward (a changed total is a re-baseline, not progress).
+// The day a book last moved forward. A changed total is a re-baseline and carries the done count over,
+// so only a rise in the count is progress, whether or not the total changed that day.
 function lastGain(b) {
   let d = b.points[0].done > 0 ? b.points[0].d : null;
   for (let i = 1; i < b.points.length; i++)
-    if (b.points[i].total === b.points[i - 1].total && b.points[i].done > b.points[i - 1].done) d = b.points[i].d;
+    if (b.points[i].done > b.points[i - 1].done) d = b.points[i].d;
   return d;
 }
 
@@ -213,7 +214,7 @@ function show(hit) {
   cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("opacity", .45);
   (hit.b ? [[hit.c, hit.r]] : rows.map(o => [o.c, o.r])).forEach(([c, r]) => { c.setAttribute("r", r * 2 - (r > 3 ? 3 : 0)); grown.push([c, r]); });
   tip.innerHTML = `<div class="date">${fmtDate(day(hit.d))}</div>` + rows.map(({ b, p, prev }) => {
-    const gain = prev && prev.total === p.total ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
+    const gain = prev && p.done > prev.done ? ` <span class="val">(+${p.done - prev.done})</span>` : "";
     return `<div class="row"><span class="sw" style="background:${b.color}"></span><span><b>${b.name}</b> ` +
       `<span class="val">${p.done} of ${p.total} ${b.unit}, ${pct(p).toFixed(0)}%</span>${gain}</span></div>` +
       (p.note ? `<div class="note">${p.note}</div>` : "");

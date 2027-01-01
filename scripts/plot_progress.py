@@ -41,7 +41,7 @@ BOOKS = [
     ("DDIA", "#eda100", "pages"),  # from 2026-12-11: the selective plan in tracks/tech.md, 374 pages, counted as pages read; earlier rows are page numbers out of about 600
     ("Quant Primer", "#d6336c", "items"),  # Bester, An Interview Primer for Quantitative Finance: 39 questions (41 numbered minus R questions 3 and 36) + 19 reading sections = 58 items (switched from 92 pages on 2026-10-18)
     ("TraderMath", "#0e9aa7", "problems"),  # coding problems linked from the two developer courses: Programming for Quantitative Developers (81) + Systems Programming for Trading (66), 10 shared = 137 distinct (counted 2026-12-08)
-    ("CS:APP", "#7c9a1e", "pages"),  # the selective plan in tracks/systems.md: 507 pages, counted as pages read, not page number
+    ("CS:APP", "#7c9a1e", "pages"),  # the selective plan in tracks/systems.md: 572 pages, counted as pages read, not page number
 ]
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).
@@ -146,17 +146,23 @@ PAGE.write_text(TEMPLATE.read_text().replace("/*DATA*/", json.dumps(payload).rep
 # one at the pace of the last 7 days and one at the pace of the last 30 days.
 # Estimate: page-count books are read one after another in FINISH_ORDER at the rolling pace (pages gained across
 # all page-count books in the window, divided by its days). Books counted in other units need their own progress
-# inside the window to get a date. Rows where a book's total changed (a re-baseline) are not progress.
+# inside the window to get a date. A row where a book's total changed is a re-baseline: the new total is not
+# progress, but a rise in the done count on that row still is (see gains).
 PACE_WINDOWS = (7, 30)
 FINISH_ORDER = ["K&R", "A Tour of C++", "CS:APP", "DDIA", "CP Handbook"]  # reading priority, edit as plans change
 units = {name: unit for name, _, unit in BOOKS}
 
 
 def gains(pts):
-    """(date, amount) for each logged increase; a book's first row counts if it starts above zero."""
+    """(date, amount) for each logged increase; a book's first row counts if it starts above zero.
+
+    A re-baseline (a row whose total differs from the one before) carries the done count over, so a plan that
+    changes on a day without reading adds nothing. A plan that changes on a day with reading has one row, the
+    day's count with the new total, and the rise in the count is that day's reading.
+    """
     out = [(pts[0][0], pts[0][1])] if pts[0][1] > 0 else []
-    for (_, d0, t0), (day, d1, t1) in zip(pts, pts[1:]):
-        if t1 == t0 and d1 > d0:
+    for (_, d0, _), (day, d1, _) in zip(pts, pts[1:]):
+        if d1 > d0:
             out.append((day, d1 - d0))
     return out
 
