@@ -43,7 +43,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   2.2.1 and 2.2.2, 2.3.1 to 2.3.5 (the proofs behind integer addition and multiplication), 2.4.3, 3.5.5, 3.6.4, 3.8.4,
   3.8.5, 3.9.2 (unions), 3.10.5, 5.14 (the profiler case study), 7.7 (relocation), 8.5.4 to 8.5.7 (writing signal
   handlers), 9.9.12 (the allocator's full code), 10.5 to 10.7, 11.4.7, 11.4.8 and 12.5.5.
-  Status: 37 of 507 pages, chapter 1 done, chapter 2 read through page 79, 2.1.9 (shift operations) on page 93 next.
+  Status: 39 of 507 pages, chapter 1 done, chapter 2 read through 2.1.9, 2.2.3 (two's-complement encodings) on page 100 next.
 
 Possible later addition (Tier 3, not scheduled): networking basics beyond CS:APP chapter 11, from chapters 1 and 3 of
 Computer Networking: A Top-Down Approach (Kurose and Ross) and Beej's Guide to Network Programming.
