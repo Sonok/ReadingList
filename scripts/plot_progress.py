@@ -45,6 +45,7 @@ BOOKS = [
 ]
 TEXT, TEXT2, GRID = "#1f1f1e", "#5f5e58", "#e6e5e0"
 # Labeled date ranges drawn as a shaded band behind the lines: (first day, last day, label).
+# A day inside a band is not a reading day: the rolling averages and finish dates below leave it out (see counted, ahead).
 BANDS = [(date(2026, 10, 19), date(2026, 11, 11), "Interview prep"),
          (date(2026, 11, 27), date(2026, 12, 3), "Sick → onsite"),
          (date(2026, 12, 17), date(2026, 12, 17), "Interview"),
@@ -148,6 +149,9 @@ PAGE.write_text(TEMPLATE.read_text().replace("/*DATA*/", json.dumps(payload).rep
 # all page-count books in the window, divided by its days). Books counted in other units need their own progress
 # inside the window to get a date. A row where a book's total changed is a re-baseline: the new total is not
 # progress, but a rise in the done count on that row still is (see gains).
+# Days inside a band (interviews, illness) are left out. A window is the last 7 or 30 days outside the bands, so
+# pages logged on a band day count as progress but not toward the pace, and the pace holds still through a band.
+# A finish date is counted forward the same way, over days outside the bands.
 PACE_WINDOWS = (7, 30)
 FINISH_ORDER = ["K&R", "A Tour of C++", "CS:APP", "DDIA", "CP Handbook"]  # reading priority, edit as plans change
 units = {name: unit for name, _, unit in BOOKS}
@@ -167,20 +171,45 @@ def gains(pts):
     return out
 
 
+def off(day):
+    """True for a day inside a band."""
+    return any(first <= day <= last for first, last, _ in BANDS)
+
+
+def counted(window):
+    """The last `window` days outside the bands, today included when it is one of them."""
+    days, day = set(), today
+    while len(days) < window:
+        if not off(day):
+            days.add(day)
+        day -= timedelta(days=1)
+    return days
+
+
+def ahead(n):
+    """The date n whole days after today, stepping over the band days still to come."""
+    day = today
+    for _ in range(int(n)):
+        day += timedelta(days=1)
+        while off(day):
+            day += timedelta(days=1)
+    return day
+
+
 def estimate(window):
-    """(pages a day, {book: finish date}) at the pace of the last `window` days, today included."""
-    since = today - timedelta(days=window)
-    recent = {n: sum(g for day, g in gains(pts) if day > since) for n, pts in series.items()}
+    """(pages a day, {book: finish date}) at the pace of the last `window` days outside the bands."""
+    days = counted(window)
+    recent = {n: sum(g for day, g in gains(pts) if day in days) for n, pts in series.items()}
     pace = sum(v for n, v in recent.items() if units.get(n) == "pages") / window
     finish, queued = {}, 0
     if pace > 0:
         for n in FINISH_ORDER:
             if n in series:
                 queued += series[n][-1][2] - series[n][-1][1]
-                finish[n] = today + timedelta(days=queued / pace)
+                finish[n] = ahead(queued / pace)
     for n, pts in series.items():
         if units.get(n) != "pages" and recent.get(n, 0) > 0:
-            finish[n] = today + timedelta(days=(pts[-1][2] - pts[-1][1]) / (recent[n] / window))
+            finish[n] = ahead((pts[-1][2] - pts[-1][1]) / (recent[n] / window))
     return pace, finish
 
 
@@ -202,7 +231,8 @@ for name in order:
     rows.append(f"| {link} | `{bar}` | {pct:.0f}% | {done} of {total} {units[name]} | {logged} | {ests} |")
 rows.append("")
 paces = " and ".join(f"{pace:.1f} pages a day over the last {w} days" for w, (pace, _) in zip(PACE_WINDOWS, estimates))
-rows.append(f"Each book name opens its own chart. Sorted by last logged. The two finish dates use rolling averages: {paces}. "
+rows.append(f"Each book name opens its own chart. Sorted by last logged. The two finish dates use rolling averages: {paces}, "
+            "counting only days outside the chart's shaded bands. A finish date also skips the band days still ahead. "
             f"Both assume the page-count books are read in this order: {', '.join(FINISH_ORDER)}.")
 block = "\n".join(rows)
 text = README.read_text()
