@@ -38,7 +38,7 @@ BOOKS = [
     ("K&R", "#2a78d6", "pages"),
     ("A Tour of C++", "#eb6834", "pages"),
     ("CP Handbook", "#9a5bd9", "pages"),  # 279-page copy; read from the start, baseline page 24 (corrected 2026-10-16)
-    ("DDIA", "#eda100", "pages"),  # from 2026-12-11: the selective plan in tracks/tech.md, 374 pages, counted as pages read; earlier rows are page numbers out of about 600
+    ("DDIA", "#eda100", "pages"),  # the selective plan in tracks/tech.md, 374 pages, counted as pages read; the 2026-10 rows were restated on that basis (chapter 1, 25 pages)
     ("Quant Primer", "#d6336c", "items"),  # Bester, An Interview Primer for Quantitative Finance: 39 questions (41 numbered minus R questions 3 and 36) + 19 reading sections = 58 items (switched from 92 pages on 2026-10-18)
     ("TraderMath", "#0e9aa7", "problems"),  # coding problems linked from the two developer courses: Programming for Quantitative Developers (81) + Systems Programming for Trading (66), 10 shared = 137 distinct (counted 2026-12-08)
     ("CS:APP", "#7c9a1e", "pages"),  # the selective plan in tracks/systems.md: 572 pages, counted as pages read, not page number
@@ -161,8 +161,7 @@ def gains(pts):
     """(date, amount) for each logged increase; a book's first row counts if it starts above zero.
 
     Only a rise in the done count is progress. When a reading plan changes, the book's earlier rows in
-    progress.csv are rewritten to the new total, so its percent line never falls; an older row that still has a
-    different total (DDIA) is a re-baseline and adds nothing unless its count rose.
+    progress.csv are rewritten to the new total, so its percent line never falls.
     """
     out = [(pts[0][0], pts[0][1])] if pts[0][1] > 0 else []
     for (_, d0, _), (day, d1, _) in zip(pts, pts[1:]):
