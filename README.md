@@ -11,11 +11,11 @@ What I'm reading to get better at systems programming, quantitative development 
 <!-- progress:start -->
 | Book | Progress | | Unit | Last logged | Finish, 7-day rolling avg | Finish, 30-day rolling avg |
 |---|---|---|---|---|---|---|
-| [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 39 of 572 pages | Dec 31, 2026 | Jun 27, 2027 | Sep 5, 2027 |
+| [CS:APP](https://sonok.github.io/ReadingList/#CS%3AAPP) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 42 of 572 pages | Jan 1, 2027 | Jun 26, 2027 | Sep 4, 2027 |
 | [K&R](https://sonok.github.io/ReadingList/#K%26R) | `█████████████░░░░░░░` | 65% | 155 of 238 pages | Dec 20, 2026 | Feb 4, 2027 | Feb 11, 2027 |
 | [Quant Primer](https://sonok.github.io/ReadingList/#Quant%20Primer) | `█░░░░░░░░░░░░░░░░░░░` | 3% | 2 of 58 items | Oct 18, 2026 | no recent pace | no recent pace |
-| [CP Handbook](https://sonok.github.io/ReadingList/#CP%20Handbook) | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Oct 18, 2027 | Feb 15, 2028 |
-| [DDIA](https://sonok.github.io/ReadingList/#DDIA) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Sep 1, 2027 | Dec 9, 2027 |
+| [CP Handbook](https://sonok.github.io/ReadingList/#CP%20Handbook) | `██░░░░░░░░░░░░░░░░░░` | 11% | 30 of 279 pages | Oct 16, 2026 | Oct 18, 2027 | Feb 14, 2028 |
+| [DDIA](https://sonok.github.io/ReadingList/#DDIA) | `█░░░░░░░░░░░░░░░░░░░` | 7% | 25 of 374 pages | Oct 10, 2026 | Sep 1, 2027 | Dec 8, 2027 |
 | [A Tour of C++](https://sonok.github.io/ReadingList/#A%20Tour%20of%20C%2B%2B) | `░░░░░░░░░░░░░░░░░░░░` | 2% | 4 of 226 pages | Sep 29, 2026 | Mar 18, 2027 | Apr 13, 2027 |
 | [TraderMath](https://sonok.github.io/ReadingList/#TraderMath) | `░░░░░░░░░░░░░░░░░░░░` | 0% | 0 of 137 problems | not started | no recent pace | no recent pace |
 

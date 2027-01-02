@@ -51,7 +51,7 @@ C and C++ from the memory model up, and what the machine does underneath the cod
   the signal-handling practice from page 806 on, 8.6. Chapter 9: 9.9.2, 9.10 (garbage collection), 9.11.6 and 9.11.7.
   Chapter 10: 10.1 to 10.3 (covered by K&R chapter 8), the Rio source, 10.6, 10.7, 10.10, 10.11. Chapter 11: 11.1,
   11.3.2, the rest of 11.4.7, 11.5 and 11.6 (web servers). Chapter 12: only its summary.
-  Status: 39 of 572 pages, chapter 1 done, chapter 2 read through the start of 2.1.3 and 2.1.9. Next is the last part of 2.1.6 (bit vectors as sets and masks, page 88), then 2.1.7 and 2.1.8, then 2.2.3 (two's-complement encodings).
+  Status: 42 of 572 pages, chapter 1 done, chapter 2 read through the start of 2.1.3 and 2.1.7 to 2.1.9. Next is 2.2.3 (two's-complement encodings, stopping after Figure 2.14), then 2.2.4. The part of 2.1.6 on bit vectors as sets and masks (page 88) is still open.
 
 Possible later addition (Tier 3, not scheduled): networking basics beyond CS:APP chapter 11, from chapters 1 and 3 of
 Computer Networking: A Top-Down Approach (Kurose and Ross) and Beej's Guide to Network Programming.
