@@ -160,9 +160,9 @@ units = {name: unit for name, _, unit in BOOKS}
 def gains(pts):
     """(date, amount) for each logged increase; a book's first row counts if it starts above zero.
 
-    A re-baseline (a row whose total differs from the one before) carries the done count over, so a plan that
-    changes on a day without reading adds nothing. A plan that changes on a day with reading has one row, the
-    day's count with the new total, and the rise in the count is that day's reading.
+    Only a rise in the done count is progress. When a reading plan changes, the book's earlier rows in
+    progress.csv are rewritten to the new total, so its percent line never falls; an older row that still has a
+    different total (DDIA) is a re-baseline and adds nothing unless its count rose.
     """
     out = [(pts[0][0], pts[0][1])] if pts[0][1] > 0 else []
     for (_, d0, _), (day, d1, _) in zip(pts, pts[1:]):
